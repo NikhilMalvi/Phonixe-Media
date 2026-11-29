@@ -1,0 +1,320 @@
+import { useEffect, useId, useRef, useState } from "react";
+import { ArrowUpRight, Check, Copy, Mail, MessageCircle } from "lucide-react";
+import { SERVICE_OPTIONS } from "../data/agencyData";
+
+const INITIAL_FORM = {
+  name: "",
+  email: "",
+  brief: "",
+};
+
+export function ContactSection({
+  selectedService,
+  onServiceChange,
+  nameInputRef,
+}) {
+  const formId = useId();
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef(null);
+
+  const [formValues, setFormValues] = useState(INITIAL_FORM);
+  const [errors, setErrors] = useState({});
+  const [confirmationSummary, setConfirmationSummary] = useState("");
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  const handleCopyEmail = async () => {
+    const email = "hello@phonixemedia.com";
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      const tempInput = document.createElement("input");
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      tempInput.remove();
+    }
+    setCopied(true);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => setCopied(false), 2200);
+  };
+
+  const handleFieldChange = (field, value) => {
+    setFormValues((prev) => ({ ...prev, [field]: value }));
+    if (errors[field]) {
+      setErrors((prev) => ({ ...prev, [field]: "" }));
+    }
+  };
+
+  const handleServiceSelect = (value) => {
+    onServiceChange(value);
+    if (errors.service) {
+      setErrors((prev) => ({ ...prev, service: "" }));
+    }
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const nextErrors = {};
+
+    const nameVal = formValues.name.trim();
+    const emailVal = formValues.email.trim();
+    const serviceVal = selectedService.trim();
+    const briefVal = formValues.brief.trim();
+
+    if (!nameVal) {
+      nextErrors.name = "Please enter your name.";
+    }
+    if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+      nextErrors.email = "Please provide a valid work email.";
+    }
+    if (!serviceVal) {
+      nextErrors.service = "Please select a primary service.";
+    }
+    if (briefVal.length < 10) {
+      nextErrors.brief =
+        "Share a brief note on your goals (at least 10 characters).";
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      if (nextErrors.name) {
+        nameInputRef.current?.focus();
+      } else {
+        const firstBadId = nextErrors.email
+          ? `${formId}-email`
+          : nextErrors.service
+          ? `${formId}-service`
+          : `${formId}-brief`;
+        document.getElementById(firstBadId)?.focus();
+      }
+      return;
+    }
+
+    setConfirmationSummary(
+      `We received your ${serviceVal} inquiry (${emailVal}). Rudra or Nisha will respond personally within one business day.`
+    );
+  };
+
+  const handleReset = () => {
+    setFormValues(INITIAL_FORM);
+    onServiceChange("");
+    setErrors({});
+    setConfirmationSummary("");
+  };
+
+  return (
+    <section id="contact" className="section-block section-block--bordered">
+      <div className="container">
+        <div className="section-head-split">
+          <div>
+            <p className="mono-eyebrow">06 / CONTACT</p>
+            <h2 className="section-heading" data-reveal-headline>
+              Begin with a <em className="display-accent">focused audit</em>
+            </h2>
+          </div>
+          <p className="section-intro" data-reveal>
+            Every inquiry goes directly to co-founders Rudra and Nisha with a
+            personal response inside one business day.
+          </p>
+        </div>
+
+        <div className="contact-split" data-reveal>
+          {/* Left Column: Direct Channels */}
+          <div className="contact-channels">
+            <div className="channel-block channel-block--featured">
+              <div className="channel-card-top">
+                <span className="mono-tag accent-gold-ink">
+                  NEW BUSINESS &amp; PRESS
+                </span>
+                <Mail size={18} strokeWidth={1.25} aria-hidden="true" />
+              </div>
+              <h3 className="channel-title">Email Desk</h3>
+              <div className="email-row">
+                <a
+                  href="mailto:hello@phonixemedia.com"
+                  className="email-address"
+                >
+                  hello@phonixemedia.com
+                </a>
+                <button
+                  type="button"
+                  className="copy-btn"
+                  aria-label="Copy email address hello@phonixemedia.com"
+                  onClick={handleCopyEmail}
+                >
+                  {copied ? (
+                    <Check size={14} strokeWidth={1.25} aria-hidden="true" />
+                  ) : (
+                    <Copy size={14} strokeWidth={1.25} aria-hidden="true" />
+                  )}
+                  <span>{copied ? "Copied" : "Copy"}</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="channel-block">
+              <div className="channel-card-top">
+                <span className="mono-tag">DIRECT MESSAGING</span>
+                <MessageCircle
+                  size={18}
+                  strokeWidth={1.25}
+                  aria-hidden="true"
+                />
+              </div>
+              <h3 className="channel-title">WhatsApp Studio Desk</h3>
+              <p className="channel-desc">
+                For quick retainer availability checks. Typical response within
+                2 business hours (Mon–Sat).
+              </p>
+              <a
+                href="https://wa.me/919820471290?text=Hello%20Phonixe%20Media%2C%20I%20would%20like%20to%20discuss%20a%20social%20growth%20mandate."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-arrow"
+              >
+                <span>Open WhatsApp (+91 98204 71290)</span>
+                <ArrowUpRight size={16} strokeWidth={1.25} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column: Minimalist 4-Field Inquiry Form */}
+          <div className="inquiry-panel">
+            {confirmationSummary ? (
+              <div className="form-confirmation" aria-live="polite">
+                <p className="mono-eyebrow accent-gold-ink">
+                  INQUIRY RECEIVED
+                </p>
+                <h3 className="confirmation-title">
+                  Thank you. Your brief is with our directors.
+                </h3>
+                <p className="confirmation-summary">{confirmationSummary}</p>
+                <button
+                  type="button"
+                  className="btn-pill btn-pill--outline btn-pill--sm"
+                  onClick={handleReset}
+                >
+                  Submit Another Brief
+                </button>
+              </div>
+            ) : (
+              <form className="inquiry-form" onSubmit={handleSubmit} noValidate>
+                <div className="form-grid">
+                  <div className="field">
+                    <label htmlFor={`${formId}-name`} className="field-label">
+                      Full Name <span aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      ref={nameInputRef}
+                      id={`${formId}-name`}
+                      name="name"
+                      type="text"
+                      autoComplete="name"
+                      required
+                      placeholder="Ananya Deshmukh"
+                      value={formValues.name}
+                      className={errors.name ? "is-invalid" : ""}
+                      onChange={(e) => handleFieldChange("name", e.target.value)}
+                    />
+                    <p className="field-error" aria-live="polite">
+                      {errors.name || ""}
+                    </p>
+                  </div>
+
+                  <div className="field">
+                    <label htmlFor={`${formId}-email`} className="field-label">
+                      Work Email <span aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id={`${formId}-email`}
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      placeholder="ananya@company.com"
+                      value={formValues.email}
+                      className={errors.email ? "is-invalid" : ""}
+                      onChange={(e) =>
+                        handleFieldChange("email", e.target.value)
+                      }
+                    />
+                    <p className="field-error" aria-live="polite">
+                      {errors.email || ""}
+                    </p>
+                  </div>
+
+                  <div className="field field--full">
+                    <label
+                      htmlFor={`${formId}-service`}
+                      className="field-label"
+                    >
+                      Service Needed <span aria-hidden="true">*</span>
+                    </label>
+                    <select
+                      id={`${formId}-service`}
+                      name="service"
+                      required
+                      value={selectedService}
+                      className={errors.service ? "is-invalid" : ""}
+                      onChange={(e) => handleServiceSelect(e.target.value)}
+                    >
+                      <option value="">Select a capability</option>
+                      {SERVICE_OPTIONS.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                    <p className="field-error" aria-live="polite">
+                      {errors.service || ""}
+                    </p>
+                  </div>
+
+                  <div className="field field--full">
+                    <label htmlFor={`${formId}-brief`} className="field-label">
+                      Project Brief <span aria-hidden="true">*</span>
+                    </label>
+                    <textarea
+                      id={`${formId}-brief`}
+                      name="brief"
+                      rows={3}
+                      required
+                      placeholder="Share your brand, channels, and growth targets."
+                      value={formValues.brief}
+                      className={errors.brief ? "is-invalid" : ""}
+                      onChange={(e) =>
+                        handleFieldChange("brief", e.target.value)
+                      }
+                    />
+                    <p className="field-error" aria-live="polite">
+                      {errors.brief || ""}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="form-footer">
+                  <p className="form-note">
+                    Direct confidentiality. Zero automated drip lists.
+                  </p>
+                  <button
+                    type="submit"
+                    className="btn-pill btn-pill--dark btn-magnetic"
+                  >
+                    <span>Send Inquiry</span>
+                    <span className="pill-dot" aria-hidden="true" />
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
