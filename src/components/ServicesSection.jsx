@@ -2,8 +2,10 @@ import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SERVICES } from "../data/agencyData";
+import { ServicePreviewVisual } from "./ServicePreviewVisual";
 
 export function ServicesSection({
+  theme = "dark",
   activeServiceId,
   onSelectService,
   onInquireService,
@@ -34,29 +36,23 @@ export function ServicesSection({
   };
 
   return (
-    <section
-      id="services"
-      className="section-block section-block--bordered section-dark"
-    >
+    <section id="services" className="section-block services-section">
       <div className="container">
         <div className="section-head-split">
           <div>
-            <p className="mono-eyebrow mono-eyebrow--gold">02 / SERVICES</p>
-            <h2
-              className="section-heading section-heading--light"
-              data-reveal-headline
-            >
+            <p className="eyebrow">02 · Services</p>
+            <h2 className="section-heading" data-reveal-headline>
               Retainers engineered for{" "}
-              <em className="display-accent">outcomes</em>
+              <span className="display-highlight--sapphire">outcomes</span>
             </h2>
           </div>
           <p className="section-intro" data-reveal>
-            Inspect each discipline to review monthly deliverables, ideal client
-            fit, and retainer structure.
+            Inspect each discipline to review its live 3D system model,
+            operating telemetry, and monthly deliverables.
           </p>
         </div>
 
-        <div className="services-layout" data-reveal>
+        <div className="services-layout premium-container" data-reveal>
           <div
             className="services-tabs"
             role="tablist"
@@ -77,7 +73,7 @@ export function ServicesSection({
                   onClick={() => onSelectService(svc.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
                 >
-                  <span className="mono-tag accent-gold-ink">{svc.code}</span>
+                  <span className="meta-tag meta-tag--accent">{svc.code}</span>
                   <span>
                     <span className="service-tab-name">{svc.name}</span>
                     <span className="service-tab-sub">{svc.tagline}</span>
@@ -93,30 +89,17 @@ export function ServicesSection({
             aria-live="polite"
           >
             <div>
-              <div className="service-panel-media">
-                <img
-                  key={activeService.id}
-                  src={activeService.image}
-                  alt={activeService.imageAlt}
-                  style={{ objectPosition: activeService.imagePosition }}
-                  loading="lazy"
-                  width={760}
-                  height={340}
-                />
-              </div>
+              <ServicePreviewVisual theme={theme} service={activeService} />
 
-              <span className="mono-tag accent-gold-bright">
-                {activeService.code} / {activeService.name.toUpperCase()}
-              </span>
               <h3 className="service-panel-title">{activeService.name}</h3>
               <p className="service-panel-desc">{activeService.description}</p>
 
-              <span className="mono-tag deliverables-label">
-                MONTHLY DELIVERABLES
+              <span className="meta-tag deliverables-label">
+                Monthly deliverables
               </span>
-              <ul className="deliverables-list">
-                {activeService.deliverables.slice(0, 3).map((item, idx) => (
-                  <li key={item}>
+              <ul className="deliverables-list" key={activeService.id}>
+                {activeService.deliverables.map((item, idx) => (
+                  <li key={item} className="deliverable-pod">
                     <span className="deliverable-marker">0{idx + 1}</span>
                     <span>{item}</span>
                   </li>
@@ -125,10 +108,10 @@ export function ServicesSection({
             </div>
 
             <div className="service-panel-footer">
-              <span className="mono-tag">{activeService.cadence}</span>
+              <span className="meta-tag">{activeService.idealFit}</span>
               <a
                 href="#contact"
-                className="btn-pill btn-pill--gold btn-pill--sm btn-magnetic"
+                className="btn btn--accent btn--sm"
                 onClick={(e) => {
                   e.preventDefault();
                   onInquireService(activeService.name);

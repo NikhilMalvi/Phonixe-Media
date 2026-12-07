@@ -9,9 +9,9 @@ export function WorkArtboard({ image, imagePosition, visualMeta }) {
         width={640}
         height={480}
       />
-      <div className="artboard-photo-overlay">
-        <span className="mono-tag">{visualMeta.tag}</span>
-        <span className="mono-tag artboard-photo-stat">
+      <div className="artboard-photo-overlay depth-z-2">
+        <span className="meta-tag">{visualMeta.tag}</span>
+        <span className="meta-tag artboard-photo-stat">
           {visualMeta.statA} · {visualMeta.statB}
         </span>
       </div>

@@ -1,15 +1,18 @@
-import { FOUNDERS } from "../data/agencyData";
+import { FOUNDERS, PRINCIPLES } from "../data/agencyData";
+import { TiltSurface } from "./TiltSurface";
+
+const PRINCIPLE_TONES = ["gold", "emerald", "sapphire"];
 
 export function AboutSection() {
   return (
-    <section id="about" className="section-block section-block--bordered">
+    <section id="about" className="section-block about-section">
       <div className="container">
         <div className="section-head-split">
           <div>
-            <p className="mono-eyebrow">03 / ABOUT</p>
+            <p className="eyebrow">03 · About</p>
             <h2 className="section-heading" data-reveal-headline>
               Built around craft and{" "}
-              <em className="display-accent">commercial math</em>
+              <span className="display-highlight">commercial math</span>
             </h2>
           </div>
           <p className="section-intro" data-reveal>
@@ -19,51 +22,92 @@ export function AboutSection() {
           </p>
         </div>
 
-        <dl className="studio-ledger studio-ledger--horizontal" data-reveal>
-          <div className="studio-ledger-row">
-            <dt className="mono-tag">FOUNDED</dt>
-            <dd>2022 · Mumbai &amp; Bengaluru</dd>
-          </div>
-          <div className="studio-ledger-row">
-            <dt className="mono-tag">PARTNER CAP</dt>
-            <dd>Maximum 10 active retainers</dd>
-          </div>
-          <div className="studio-ledger-row">
-            <dt className="mono-tag">MARKETS SERVED</dt>
-            <dd>India, UK, Singapore &amp; North America</dd>
-          </div>
+        <dl className="studio-ledger" data-reveal data-reveal-stagger>
+          <TiltSurface
+            as="div"
+            className="studio-ledger-card premium-container premium-container--gold"
+            maxTilt={3.5}
+          >
+            <dt className="meta-tag depth-z-1">Founded</dt>
+            <dd className="depth-z-2">2022 · Mumbai &amp; Bengaluru</dd>
+          </TiltSurface>
+          <TiltSurface
+            as="div"
+            className="studio-ledger-card premium-container premium-container--emerald"
+            maxTilt={3.5}
+          >
+            <dt className="meta-tag depth-z-1">Partner cap</dt>
+            <dd className="depth-z-2">Maximum 10 active retainers</dd>
+          </TiltSurface>
+          <TiltSurface
+            as="div"
+            className="studio-ledger-card premium-container premium-container--sapphire"
+            maxTilt={3.5}
+          >
+            <dt className="meta-tag depth-z-1">Markets served</dt>
+            <dd className="depth-z-2">India, UK, Singapore &amp; North America</dd>
+          </TiltSurface>
         </dl>
 
+        <div className="principles-grid" data-reveal data-reveal-stagger>
+          {PRINCIPLES.map((principle, idx) => {
+            const tone = PRINCIPLE_TONES[idx % PRINCIPLE_TONES.length];
+            return (
+              <TiltSurface
+                as="article"
+                key={principle.code}
+                className={`principle-card premium-container premium-container--${tone}`}
+                maxTilt={4}
+              >
+                <span className={`meta-tag meta-tag--${tone} depth-z-1`}>
+                  {principle.code}
+                </span>
+                <h3 className="principle-title depth-z-2">{principle.title}</h3>
+                <p className="principle-desc depth-z-1">
+                  {principle.description}
+                </p>
+              </TiltSurface>
+            );
+          })}
+        </div>
+
         <div className="founders-header">
-          <p className="mono-eyebrow">LEADERSHIP</p>
+          <p className="eyebrow">Leadership</p>
           <h3 className="sub-heading-lg" data-reveal-headline>
-            Principal Directors
+            Principal directors
           </h3>
         </div>
 
-        <div className="founders-grid" data-reveal>
-          {FOUNDERS.map((founder) => (
-            <article key={founder.name} className="founder-card" tabIndex={0}>
-              <div className="founder-photo-wrap">
+        <div className="founders-grid" data-reveal data-reveal-stagger>
+          {FOUNDERS.map((founder, idx) => (
+            <TiltSurface
+              as="article"
+              key={founder.name}
+              className={`founder-card premium-container premium-container--${
+                idx === 0 ? "gold" : "copper"
+              }`}
+              tabIndex={0}
+              maxTilt={3.8}
+            >
+              <div className="founder-photo-wrap depth-z-1">
                 <img
                   src={founder.image}
                   alt={founder.imageAlt}
                   className="founder-photo"
-                  data-parallax-media
                   width={480}
                   height={640}
                   loading="lazy"
                 />
               </div>
-              <div className="founder-info">
+              <div className="founder-info depth-z-2">
                 <div>
                   <h4 className="founder-name">{founder.name}</h4>
                   <p className="founder-role">{founder.role}</p>
                   <p className="founder-bio">{founder.bio}</p>
                 </div>
-                <span className="mono-tag">PHONIXE MEDIA LEADERSHIP</span>
+                <span className="meta-tag">Phonixe Media Leadership</span>
               </div>
-            </article>
+            </TiltSurface>
           ))}
         </div>
       </div>

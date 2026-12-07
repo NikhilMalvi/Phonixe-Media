@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 
 export function CaseStudyDrawer({ study, onClose, onNavigate }) {
   const dialogRef = useRef(null);
@@ -29,7 +29,7 @@ export function CaseStudyDrawer({ study, onClose, onNavigate }) {
   return (
     <dialog
       ref={dialogRef}
-      className="drawer-dialog"
+      className="drawer-dialog surface-stone surface-stone--paper"
       id="case-drawer"
       aria-labelledby="drawer-client-name"
       onClose={onClose}
@@ -39,7 +39,7 @@ export function CaseStudyDrawer({ study, onClose, onNavigate }) {
         <div className="drawer-panel">
           <div className="drawer-header">
             <div>
-              <p className="mono-tag accent-gold-ink">
+              <p className="meta-tag meta-tag--accent">
                 {displayedStudy.code} · {displayedStudy.serviceFocus}
               </p>
               <h2 className="drawer-title" id="drawer-client-name">
@@ -51,11 +51,11 @@ export function CaseStudyDrawer({ study, onClose, onNavigate }) {
             </div>
             <button
               type="button"
-              className="icon-btn icon-btn--bordered"
+              className="icon-btn"
               aria-label="Close case study drawer"
               onClick={onClose}
             >
-              <X size={18} strokeWidth={1.25} aria-hidden="true" />
+              <X size={18} strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>
 
@@ -73,6 +73,33 @@ export function CaseStudyDrawer({ study, onClose, onNavigate }) {
               </div>
             ) : null}
 
+            {displayedStudy.beforeAfter ? (
+              <div className="drawer-before-after">
+                <div className="drawer-ba-card">
+                  <span className="meta-tag">
+                    {displayedStudy.beforeAfter.beforeLabel}
+                  </span>
+                  <p className="drawer-ba-stat">
+                    {displayedStudy.beforeAfter.beforeStat}
+                  </p>
+                  <p className="drawer-metric-lbl">
+                    {displayedStudy.beforeAfter.beforeContext}
+                  </p>
+                </div>
+                <div className="drawer-ba-card drawer-ba-card--after">
+                  <span className="meta-tag meta-tag--accent">
+                    {displayedStudy.beforeAfter.afterLabel}
+                  </span>
+                  <p className="drawer-ba-stat">
+                    {displayedStudy.beforeAfter.afterStat}
+                  </p>
+                  <p className="drawer-metric-lbl">
+                    {displayedStudy.beforeAfter.afterContext}
+                  </p>
+                </div>
+              </div>
+            ) : null}
+
             <div className="drawer-metrics-grid">
               {displayedStudy.metrics.map((metric) => (
                 <div key={metric.label} className="drawer-metric-cell">
@@ -83,17 +110,17 @@ export function CaseStudyDrawer({ study, onClose, onNavigate }) {
             </div>
 
             <div>
-              <h3 className="drawer-section-heading">01 / Challenge</h3>
+              <h3 className="drawer-section-heading">01 · Challenge</h3>
               <p className="body-copy">{displayedStudy.challenge}</p>
             </div>
 
             <div>
-              <h3 className="drawer-section-heading">02 / Strategy</h3>
+              <h3 className="drawer-section-heading">02 · Strategy</h3>
               <p className="body-copy">{displayedStudy.strategy}</p>
             </div>
 
             <div>
-              <h3 className="drawer-section-heading">03 / Execution</h3>
+              <h3 className="drawer-section-heading">03 · Execution</h3>
               <ul className="drawer-list">
                 {displayedStudy.execution.map((step) => (
                   <li key={step}>{step}</li>
@@ -102,24 +129,25 @@ export function CaseStudyDrawer({ study, onClose, onNavigate }) {
             </div>
 
             <div>
-              <h3 className="drawer-section-heading">04 / Measurable Results</h3>
+              <h3 className="drawer-section-heading">04 · Measurable results</h3>
               <p className="body-copy">{displayedStudy.results}</p>
             </div>
 
             <div className="drawer-footer-cta">
-              <span className="mono-tag">
-                READY TO REPLICATE THIS STRUCTURE?
+              <span className="meta-tag">
+                Ready to replicate this structure
               </span>
               <a
                 href="#contact"
-                className="btn-pill btn-pill--dark btn-pill--sm"
+                className="btn btn--primary btn--sm"
                 onClick={(e) => {
                   e.preventDefault();
                   onClose();
                   onNavigate("contact");
                 }}
               >
-                Discuss Similar Mandate
+                <span>Discuss similar mandate</span>
+                <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
               </a>
             </div>
           </div>

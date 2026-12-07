@@ -4,8 +4,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { CASE_STUDIES } from "../data/agencyData";
 import { WorkArtboard } from "./WorkArtboard";
+import { TiltSurface } from "./TiltSurface";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const WORK_TONES = ["gold", "sapphire", "copper", "emerald"];
 
 export function WorkSection({ onOpenCase, onNavigate }) {
   const pinRef = useRef(null);
@@ -33,6 +36,33 @@ export function WorkSection({ onOpenCase, onNavigate }) {
       const pinEl = pinRef.current;
       if (!track || !viewport || !pinEl) return undefined;
 
+      const slots = Array.from(track.querySelectorAll(".work-card-slot"));
+
+      const applyCoverflowDepth = () => {
+        const vpRect = viewport.getBoundingClientRect();
+        const vpCenter = vpRect.left + vpRect.width * 0.5;
+        const maxDist = Math.max(vpRect.width * 0.72, 480);
+
+        slots.forEach((slot) => {
+          const rect = slot.getBoundingClientRect();
+          const cardCenter = rect.left + rect.width * 0.5;
+          const norm = Math.max(-1.15, Math.min(1.15, (cardCenter - vpCenter) / maxDist));
+          const absNorm = Math.min(1, Math.abs(norm));
+          const rotY = norm * -8.5;
+          const tz = -absNorm * 42 + 12;
+          const sc = 1 - absNorm * 0.045;
+
+          slot.style.transform = `perspective(1200px) rotateY(${rotY.toFixed(
+            2
+          )}deg) translateZ(${tz.toFixed(1)}px) scale(${sc.toFixed(4)})`;
+
+          const img = slot.querySelector(".artboard-photo-card img");
+          if (img) {
+            img.style.setProperty("--work-parallax-x", `${(-norm * 14).toFixed(1)}px`);
+          }
+        });
+      };
+
       const getScrollDistance = () =>
         Math.max(0, track.scrollWidth - viewport.clientWidth);
 
@@ -50,14 +80,22 @@ export function WorkSection({ onOpenCase, onNavigate }) {
           end: () => `+=${Math.max(480, getScrollDistance())}`,
           onUpdate: (self) => {
             setProgress(self.progress);
+            applyCoverflowDepth();
           },
+          onRefresh: applyCoverflowDepth,
         },
       });
 
+      applyCoverflowDepth();
       stRef.current = tween.scrollTrigger;
 
       return () => {
         stRef.current = null;
+        slots.forEach((slot) => {
+          slot.style.transform = "";
+          const img = slot.querySelector(".artboard-photo-card img");
+          if (img) img.style.removeProperty("--work-parallax-x");
+        });
       };
     });
 
@@ -100,38 +138,37 @@ export function WorkSection({ onOpenCase, onNavigate }) {
         <div className="container">
           <div className="work-header-row">
             <div>
-              <p className="mono-eyebrow">01 / WORK</p>
+              <p className="eyebrow">01 · Selected work</p>
               <h2 className="section-heading" data-reveal-headline>
-                Selected <em className="display-accent">Work</em>
+                Client <span className="display-highlight--copper">mandates</span>
               </h2>
             </div>
 
             <div className="work-controls-col">
               <p className="section-intro">
-                Four client mandates across skincare, fintech leadership,
-                apparel, and boutique hospitality. Scroll sideways or select any
-                card to inspect the full case study.
+                Four client engagements across skincare, fintech leadership,
+                apparel, and hospitality. Select any card for the full breakdown.
               </p>
               <div className="work-nav-bar">
-                <span className="mono-tag">
-                  0{activeStep} / 0{CASE_STUDIES.length} · HORIZONTAL ARCHIVE
+                <span className="meta-tag">
+                  0{activeStep} / 0{CASE_STUDIES.length} · Horizontal archive
                 </span>
                 <div className="work-nav-buttons">
                   <button
                     type="button"
-                    className="icon-btn icon-btn--bordered"
+                    className="icon-btn"
                     aria-label="Scroll previous work card"
                     onClick={() => handleStep(-1)}
                   >
-                    <ArrowLeft size={16} strokeWidth={1.25} aria-hidden="true" />
+                    <ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true" />
                   </button>
                   <button
                     type="button"
-                    className="icon-btn icon-btn--bordered"
+                    className="icon-btn"
                     aria-label="Scroll next work card"
                     onClick={() => handleStep(1)}
                   >
-                    <ArrowRight size={16} strokeWidth={1.25} aria-hidden="true" />
+                    <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -144,78 +181,90 @@ export function WorkSection({ onOpenCase, onNavigate }) {
             onScroll={handleViewportScroll}
           >
             <div className="work-track" ref={trackRef}>
-              {CASE_STUDIES.map((study) => (
-                <article key={study.id} className="work-card">
-                  <button
-                    type="button"
-                    className="work-card-trigger"
-                    aria-label={`View case study for ${study.client}`}
-                    onClick={() => onOpenCase(study.id)}
-                  >
-                    <div className="work-visual">
-                      <div className="work-visual-inner">
-                        <WorkArtboard
-                          visualMeta={study.visualMeta}
-                          image={study.image}
-                          imagePosition={study.imagePosition}
-                        />
-                      </div>
-                    </div>
-                    <div className="work-card-body">
-                      <div>
-                        <div className="work-card-meta">
-                          <span className="mono-tag accent-gold-ink">
-                            {study.code}
-                          </span>
-                          <span className="mono-tag">{study.serviceFocus}</span>
-                        </div>
-                        <h3 className="work-card-title">{study.client}</h3>
-                        <p className="work-card-industry">{study.industry}</p>
-                      </div>
-                      <div className="work-card-outcome">
-                        <span>{study.outcomeShort}</span>
-                        <span className="work-card-cta">
-                          Case Study
-                          <ArrowUpRight
-                            size={14}
-                            strokeWidth={1.25}
-                            aria-hidden="true"
+              {CASE_STUDIES.map((study, idx) => {
+                const tone = WORK_TONES[idx % WORK_TONES.length];
+                return (
+                  <div className="work-card-slot" key={study.id}>
+                    <TiltSurface
+                      as="article"
+                      className={`work-card premium-container premium-container--${tone}`}
+                      maxTilt={4.5}
+                    >
+                      <button
+                        type="button"
+                        className="work-card-trigger"
+                        aria-label={`View case study for ${study.client}`}
+                        onClick={() => onOpenCase(study.id)}
+                      >
+                        <div className="work-visual depth-z-1">
+                          <WorkArtboard
+                            visualMeta={study.visualMeta}
+                            image={study.image}
+                            imagePosition={study.imagePosition}
                           />
-                        </span>
-                      </div>
-                    </div>
-                  </button>
-                </article>
-              ))}
+                        </div>
+                        <div className="work-card-body depth-z-1">
+                          <div>
+                            <div className="work-card-meta">
+                              <span className="meta-tag meta-tag--accent">
+                                {study.code}
+                              </span>
+                              <span className="meta-tag">{study.serviceFocus}</span>
+                            </div>
+                            <h3 className="work-card-title">{study.client}</h3>
+                            <p className="work-card-industry">{study.industry}</p>
+                          </div>
+                          <div className="work-card-outcome">
+                            <span>{study.outcomeShort}</span>
+                            <span className="work-card-cta">
+                              Case study
+                              <ArrowUpRight
+                                size={14}
+                                strokeWidth={1.5}
+                                aria-hidden="true"
+                              />
+                            </span>
+                          </div>
+                        </div>
+                      </button>
+                    </TiltSurface>
+                  </div>
+                );
+              })}
 
-              {/* Trailing Editorial End Card */}
-              <aside className="work-end-card">
-                <div>
-                  <span className="mono-tag accent-gold-ink">
-                    NEXT DISCIPLINE
-                  </span>
-                  <h3 className="work-end-title">
-                    See how these mandates are structured.
-                  </h3>
-                  <p className="work-end-copy">
-                    Review monthly deliverables across our four core growth
-                    retainers or reserve a strategy call.
-                  </p>
-                </div>
-                <div className="work-end-actions">
-                  <a
-                    href="#services"
-                    className="btn-pill btn-pill--dark btn-pill--sm"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate("services");
-                    }}
-                  >
-                    <span>Explore Retainers</span>
-                    <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
-                  </a>
-                </div>
-              </aside>
+              <div className="work-card-slot work-card-slot--end">
+                <TiltSurface
+                  as="aside"
+                  className="work-end-card surface-stone"
+                  maxTilt={4.5}
+                >
+                  <div className="depth-z-1">
+                    <span className="meta-tag meta-tag--accent">
+                      Next discipline
+                    </span>
+                    <h3 className="work-end-title">
+                      See how these mandates are structured
+                    </h3>
+                    <p className="work-end-copy">
+                      Review monthly deliverables across our four core growth
+                      retainers or reserve a strategy call.
+                    </p>
+                  </div>
+                  <div className="depth-z-2">
+                    <a
+                      href="#services"
+                      className="btn btn--primary btn--sm"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate("services");
+                      }}
+                    >
+                      <span>Explore retainers</span>
+                      <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                    </a>
+                  </div>
+                </TiltSurface>
+              </div>
             </div>
           </div>
 

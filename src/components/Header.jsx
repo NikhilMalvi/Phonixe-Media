@@ -1,10 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
 import { NAV_ITEMS } from "../data/agencyData";
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
 
-export function Header({ onNavigate, onModalOpenChange }) {
+export function Header({
+  theme = "dark",
+  onToggleTheme,
+  onNavigate,
+  onModalOpenChange,
+}) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeNav, setActiveNav] = useState("home");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -61,6 +66,8 @@ export function Header({ onNavigate, onModalOpenChange }) {
     onNavigate(targetId);
   };
 
+  const isLight = theme === "light";
+
   return (
     <>
       <header
@@ -77,9 +84,9 @@ export function Header({ onNavigate, onModalOpenChange }) {
             <img
               src="/assets/phonixe-logo.png"
               alt="Phonixe Media"
-              width={176}
-              height={42}
-              className="brand-logo-img brand-logo-img--light"
+              width={160}
+              height={36}
+              className="brand-logo-img"
             />
           </a>
 
@@ -102,15 +109,32 @@ export function Header({ onNavigate, onModalOpenChange }) {
           </nav>
 
           <div className="header-actions">
+            <button
+              type="button"
+              className="theme-toggle-btn"
+              aria-label={
+                isLight ? "Switch to Obsidian dark mode" : "Switch to Daylight light mode"
+              }
+              aria-pressed={isLight}
+              onClick={onToggleTheme}
+            >
+              {isLight ? (
+                <Moon size={14} strokeWidth={1.5} aria-hidden="true" />
+              ) : (
+                <Sun size={14} strokeWidth={1.5} aria-hidden="true" />
+              )}
+              <span className="theme-toggle-label">
+                {isLight ? "Obsidian" : "Daylight"}
+              </span>
+            </button>
+
             <a
               href="#contact"
-              className="btn-pill btn-pill--dark btn-pill--sm btn-magnetic header-cta"
+              className="btn btn--primary btn--sm header-cta"
               onClick={(e) => handleLinkClick(e, "contact")}
             >
-              <span>Book a Strategy Call</span>
-              <span className="pill-arrow-dot" aria-hidden="true">
-                <ArrowRight size={12} strokeWidth={1.5} />
-              </span>
+              <span>Book a strategy call</span>
+              <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
             </a>
 
             <button
@@ -121,7 +145,7 @@ export function Header({ onNavigate, onModalOpenChange }) {
               aria-controls="mobile-drawer"
               onClick={() => setMobileOpen(true)}
             >
-              <Menu size={20} strokeWidth={1.25} aria-hidden="true" />
+              <Menu size={18} strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -129,7 +153,7 @@ export function Header({ onNavigate, onModalOpenChange }) {
 
       <dialog
         ref={drawerRef}
-        className="mobile-drawer"
+        className="mobile-drawer surface-stone"
         id="mobile-drawer"
         aria-label="Mobile Navigation"
         onClose={() => setMobileOpen(false)}
@@ -144,18 +168,18 @@ export function Header({ onNavigate, onModalOpenChange }) {
               <img
                 src="/assets/phonixe-logo.png"
                 alt="Phonixe Media"
-                width={156}
-                height={38}
-                className="brand-logo-img brand-logo-img--light"
+                width={150}
+                height={34}
+                className="brand-logo-img"
               />
             </a>
             <button
               type="button"
-              className="icon-btn icon-btn--bordered"
+              className="icon-btn"
               aria-label="Close navigation menu"
               onClick={() => setMobileOpen(false)}
             >
-              <X size={20} strokeWidth={1.25} aria-hidden="true" />
+              <X size={18} strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>
 
@@ -167,8 +191,8 @@ export function Header({ onNavigate, onModalOpenChange }) {
                 className="mobile-nav-link"
                 onClick={(e) => handleLinkClick(e, item.id)}
               >
-                <span className="mono-tag">{item.num}</span>
-                {item.label}
+                <span className="meta-tag">{item.num}</span>
+                <span>{item.label}</span>
               </a>
             ))}
           </nav>
@@ -176,11 +200,11 @@ export function Header({ onNavigate, onModalOpenChange }) {
           <div className="mobile-drawer-footer">
             <a
               href="#contact"
-              className="btn-pill btn-pill--dark btn-pill--full"
+              className="btn btn--primary btn--full"
               onClick={(e) => handleLinkClick(e, "contact")}
             >
-              <span>Book a Strategy Call</span>
-              <span className="pill-dot" aria-hidden="true" />
+              <span>Book a strategy call</span>
+              <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
             </a>
             <div className="mobile-drawer-meta">
               <a href="mailto:hello@phonixemedia.com">hello@phonixemedia.com</a>

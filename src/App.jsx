@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CASE_STUDIES, INSIGHTS, SERVICES } from "./data/agencyData";
 import { useEditorialChoreography } from "./hooks/useEditorialChoreography";
-import { PhoenixSculptureCanvas } from "./components/PhoenixSculptureCanvas";
 import { Header } from "./components/Header";
 import { HomeSection } from "./components/HomeSection";
 import { WorkSection } from "./components/WorkSection";
@@ -22,12 +21,52 @@ export default function App() {
   const [activeArticleId, setActiveArticleId] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  // Scroll-driven Dark -> Light illumination polarity with manual Header override
+  const [theme, setTheme] = useState("dark");
+  const [themeLocked, setThemeLocked] = useState(false);
+
   const isModalOpen =
     mobileMenuOpen || Boolean(activeCaseId) || Boolean(activeArticleId);
   const { scrollToSection } = useEditorialChoreography(isModalOpen);
 
   const nameInputRef = useRef(null);
   const focusTimerRef = useRef(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  useEffect(() => {
+    if (themeLocked) return undefined;
+
+    const evaluateScrollPolarity = () => {
+      const processEl = document.getElementById("process-band");
+      if (!processEl) return;
+      const insightsEl = document.getElementById("insights");
+      const enterLightThreshold = window.innerHeight * 0.56;
+      const returnDarkThreshold = window.innerHeight * 0.52;
+      const processTop = processEl.getBoundingClientRect().top;
+      const insightsTop = insightsEl
+        ? insightsEl.getBoundingClientRect().top
+        : Number.POSITIVE_INFINITY;
+      const inLightBand =
+        processTop <= enterLightThreshold && insightsTop > returnDarkThreshold;
+      setTheme(inLightBand ? "light" : "dark");
+    };
+
+    evaluateScrollPolarity();
+    window.addEventListener("scroll", evaluateScrollPolarity, { passive: true });
+    window.addEventListener("resize", evaluateScrollPolarity, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", evaluateScrollPolarity);
+      window.removeEventListener("resize", evaluateScrollPolarity);
+    };
+  }, [themeLocked]);
+
+  const handleToggleTheme = useCallback(() => {
+    setThemeLocked(true);
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -67,25 +106,21 @@ export default function App() {
         Skip to main content
       </a>
 
-      {/* Global Top Scroll Progress Indicator (Modern Web Guidance scroll-progress-indicator) */}
       <div
         className="scroll-progress-bar"
         id="global-scroll-progress"
         aria-hidden="true"
       />
 
-      {/* Fixed Studio Cyclorama Spotlight + Three.js Hero Emblem + Film Grain */}
-      <div className="studio-backdrop" aria-hidden="true" />
-      <PhoenixSculptureCanvas />
-      <div className="studio-grain" aria-hidden="true" />
-
       <Header
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
         onNavigate={scrollToSection}
         onModalOpenChange={setMobileMenuOpen}
       />
 
       <main id="main-content">
-        <HomeSection onNavigate={scrollToSection} />
+        <HomeSection theme={theme} onNavigate={scrollToSection} />
 
         <WorkSection
           onOpenCase={setActiveCaseId}
@@ -93,6 +128,7 @@ export default function App() {
         />
 
         <ServicesSection
+          theme={theme}
           activeServiceId={activeServiceId}
           onSelectService={setActiveServiceId}
           onInquireService={handleInquireService}

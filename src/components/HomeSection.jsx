@@ -4,22 +4,33 @@ import {
   PROOF_BRANDS,
   RESULTS_METRICS,
 } from "../data/agencyData";
+import { Phoenix3DStage } from "./Phoenix3DStage";
+import { TiltSurface } from "./TiltSurface";
 
-export function HomeSection({ onNavigate }) {
+const RESULT_THEMES = [
+  { tone: "gold", tag: "Organic" },
+  { tone: "emerald", tag: "Efficiency" },
+  { tone: "sapphire", tag: "Pipeline" },
+  { tone: "copper", tag: "Retention" },
+];
+
+export function HomeSection({ theme = "dark", onNavigate }) {
   return (
-    <section id="home">
-      {/* 1.1 Hero Fold (Clean Studio Alabaster + Extruded 3D Phoenix) */}
+    <section id="home" className="hero-section">
+      <div className="hero-dawn-veil" aria-hidden="true" />
+
+      {/* 1.1 Hero Fold — Scoped 3D Architectural Stage + Crisp Typography */}
       <div className="container hero-fold">
         <div className="hero-grid">
           <div className="hero-content">
             <p className="live-status-line">
               <span className="live-dot" aria-hidden="true" />
-              <span>THE STUDIO IS LIVE — ACCEPTING NEW BRANDS</span>
+              <span>Accepting new brand mandates</span>
             </p>
 
             <h1 className="hero-title" data-reveal-headline>
               Build a brand they{" "}
-              <em className="display-accent">can&apos;t scroll past</em>.
+              <span className="display-highlight">can&apos;t scroll past</span>
             </h1>
 
             <p className="hero-subtitle" data-reveal>
@@ -30,14 +41,14 @@ export function HomeSection({ onNavigate }) {
             <div className="hero-actions" data-reveal>
               <a
                 href="#contact"
-                className="btn-pill btn-pill--dark btn-magnetic"
+                className="btn btn--accent"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate("contact");
                 }}
               >
-                <span>Book a Strategy Call</span>
-                <span className="pill-dot" aria-hidden="true" />
+                <span>Book a strategy call</span>
+                <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
               </a>
 
               <a
@@ -49,70 +60,95 @@ export function HomeSection({ onNavigate }) {
                 }}
               >
                 <span>Explore selected work</span>
-                <ArrowRight size={16} strokeWidth={1.25} aria-hidden="true" />
+                <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          {/* Right studio space framing the 3D Gold Phoenix sculpture */}
-          <div className="hero-sculpture-stage" aria-hidden="true" />
+          <Phoenix3DStage theme={theme} />
         </div>
 
         <ul className="hero-capability-bar" aria-label="Core studio services">
-          {HERO_CAPABILITIES.map((cap) => (
-            <li key={cap} className="hero-capability-item">
-              {cap}
+          {HERO_CAPABILITIES.map((cap, idx) => (
+            <li key={cap} className="hero-capability-item hero-capability-pill">
+              <span className="meta-tag meta-tag--accent">0{idx + 1}</span>
+              <span>{cap}</span>
             </li>
           ))}
         </ul>
       </div>
 
-      {/* 1.2 Proof Strip */}
+      {/* 1.2 Partner Roster */}
       <div className="proof-strip" id="proof-band">
         <div className="container proof-inner">
           <p className="proof-caption">
-            Trusted by founders &amp; consumer brands across India &amp; global
+            Trusted by founders and consumer brands across India and global
             markets
           </p>
           <ul className="proof-wordmarks" aria-label="Selected client partners">
             {PROOF_BRANDS.map((brand) => (
-              <li key={brand}>{brand}</li>
+              <li key={brand} className="proof-wordmark-chip">
+                {brand}
+              </li>
             ))}
           </ul>
         </div>
       </div>
 
-      {/* 1.3 Results Dark Obsidian Band */}
-      <div className="results-band section-dark" id="results-band">
+      {/* 1.3 Jewel-Tone 3D Performance Monoliths */}
+      <div className="results-band" id="results-band">
         <div className="container">
-          <div className="results-header">
-            <p className="mono-eyebrow mono-eyebrow--gold">
-              MEASURED PERFORMANCE
+          <div className="section-head-split">
+            <div>
+              <p className="eyebrow">Measured performance</p>
+              <h2 className="section-heading" data-reveal-headline>
+                Built to compound organic reach and{" "}
+                <span className="display-highlight--emerald">
+                  paid efficiency
+                </span>
+              </h2>
+            </div>
+            <p className="section-intro" data-reveal>
+              Verified delivery across multi-quarter consumer and executive
+              growth retainers.
             </p>
-            <h2
-              className="section-heading section-heading--light"
-              data-reveal-headline
-            >
-              Built to compound organic reach and{" "}
-              <em className="display-accent">paid efficiency</em>
-            </h2>
           </div>
 
-          <div className="results-grid" data-reveal>
-            {RESULTS_METRICS.map((metric) => (
-              <article key={metric.label} className="result-cell">
-                <p
-                  className="result-figure"
-                  data-counter-target={metric.target}
-                  data-counter-suffix={metric.suffix}
-                  data-counter-decimals={metric.decimals}
+          <div className="results-grid" data-reveal data-reveal-stagger>
+            {RESULTS_METRICS.map((metric, idx) => {
+              const itemTheme = RESULT_THEMES[idx % RESULT_THEMES.length];
+              return (
+                <TiltSurface
+                  as="article"
+                  key={metric.label}
+                  className={`result-card premium-container premium-container--${itemTheme.tone}`}
+                  maxTilt={5.5}
                 >
-                  {metric.figure}
-                </p>
-                <h3 className="result-label">{metric.label}</h3>
-                <p className="result-context">{metric.context}</p>
-              </article>
-            ))}
+                  <div className="result-card-top depth-z-1">
+                    <span
+                      className={`result-chip result-chip--${itemTheme.tone}`}
+                    >
+                      {itemTheme.tag}
+                    </span>
+                    <span className="meta-tag">0{idx + 1}</span>
+                  </div>
+
+                  <p
+                    className={`result-figure result-figure--${itemTheme.tone} depth-z-2`}
+                    data-counter-target={metric.target}
+                    data-counter-suffix={metric.suffix}
+                    data-counter-decimals={metric.decimals}
+                  >
+                    {metric.figure}
+                  </p>
+
+                  <div className="depth-z-1">
+                    <h3 className="result-label">{metric.label}</h3>
+                    <p className="result-context">{metric.context}</p>
+                  </div>
+                </TiltSurface>
+              );
+            })}
           </div>
         </div>
       </div>

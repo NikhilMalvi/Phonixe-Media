@@ -20,9 +20,9 @@ export function Footer({ onNavigate }) {
             <img
               src="/assets/phonixe-logo.png"
               alt="Phonixe Media"
-              width={176}
-              height={42}
-              className="brand-logo-img brand-logo-img--dark"
+              width={160}
+              height={36}
+              className="brand-logo-img"
             />
           </a>
           <p className="footer-tagline">
@@ -32,8 +32,8 @@ export function Footer({ onNavigate }) {
         </div>
 
         <div className="footer-columns">
-          <div className="footer-col">
-            <p className="mono-tag footer-heading">NAVIGATION</p>
+          <div>
+            <p className="meta-tag footer-heading">Navigation</p>
             <ul className="footer-links">
               {NAV_ITEMS.map((item) => (
                 <li key={item.id}>
@@ -48,15 +48,15 @@ export function Footer({ onNavigate }) {
             </ul>
           </div>
 
-          <div className="footer-col">
-            <p className="mono-tag footer-heading">DIRECT CHANNELS</p>
+          <div>
+            <p className="meta-tag footer-heading">Direct channels</p>
             <ul className="footer-links">
               <li>
                 <a
                   href="#contact"
                   onClick={(e) => handleLink(e, "contact")}
                 >
-                  Book Strategy Call
+                  Book strategy call
                 </a>
               </li>
               <li>
@@ -76,8 +76,8 @@ export function Footer({ onNavigate }) {
             </ul>
           </div>
 
-          <div className="footer-col">
-            <p className="mono-tag footer-heading">SOCIALS</p>
+          <div>
+            <p className="meta-tag footer-heading">Socials</p>
             <ul className="footer-links">
               <li>
                 <a
@@ -106,16 +106,14 @@ export function Footer({ onNavigate }) {
         </p>
 
         <div className="footer-bottom">
-          <p className="footer-copyright">
-            © 2026 Phonixe Media. All rights reserved.
-          </p>
+          <p>© 2026 Phonixe Media. All rights reserved.</p>
           <a
             href="#home"
             className="back-to-top"
             onClick={(e) => handleLink(e, "home")}
           >
             <span>Back to top</span>
-            <ArrowUp size={14} strokeWidth={1.25} aria-hidden="true" />
+            <ArrowUp size={14} strokeWidth={1.5} aria-hidden="true" />
           </a>
         </div>
       </div>

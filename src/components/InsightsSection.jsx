@@ -1,22 +1,22 @@
 import { ArrowRight } from "lucide-react";
 import { INSIGHTS } from "../data/agencyData";
+import { InsightDiagram } from "./InsightDiagram";
+import { TiltSurface } from "./TiltSurface";
+
+const INSIGHT_TONES = ["gold", "emerald", "sapphire", "copper"];
 
 export function InsightsSection({ onOpenArticle }) {
   return (
-    <section
-      id="insights"
-      className="section-block section-block--bordered section-dark"
-    >
+    <section id="insights" className="section-block insights-section">
       <div className="container">
         <div className="section-head-split">
           <div>
-            <p className="mono-eyebrow mono-eyebrow--gold">04 / INSIGHTS</p>
-            <h2
-              className="section-heading section-heading--light"
-              data-reveal-headline
-            >
-              Studio Notes &amp;{" "}
-              <em className="display-accent">Field Research</em>
+            <p className="eyebrow">04 · Insights</p>
+            <h2 className="section-heading" data-reveal-headline>
+              Studio notes and{" "}
+              <span className="display-highlight--sapphire">
+                field research
+              </span>
             </h2>
           </div>
           <p className="section-intro" data-reveal>
@@ -25,45 +25,47 @@ export function InsightsSection({ onOpenArticle }) {
           </p>
         </div>
 
-        <div className="insights-grid" data-reveal>
-          {INSIGHTS.map((article) => (
-            <article key={article.id} className="insight-card">
-              <div>
-                <div className="insight-media">
-                  <img
-                    src={article.image}
-                    alt={article.imageAlt}
-                    style={{ objectPosition: article.imagePosition }}
-                    loading="lazy"
-                    width={640}
-                    height={360}
-                  />
+        <div className="insights-grid" data-reveal data-reveal-stagger>
+          {INSIGHTS.map((article, idx) => {
+            const tone = INSIGHT_TONES[idx % INSIGHT_TONES.length];
+            return (
+              <TiltSurface
+                as="article"
+                key={article.id}
+                className={`insight-card premium-container premium-container--${tone}`}
+                maxTilt={3.8}
+              >
+                <div className="depth-z-1">
+                  <div className="insight-diagram-frame">
+                    <InsightDiagram type={article.diagram} />
+                  </div>
+                  <div className="insight-meta">
+                    <span className={`meta-tag meta-tag--${tone}`}>
+                      {article.category}
+                    </span>
+                    <span className="meta-tag">{article.readTime}</span>
+                  </div>
+                  <h3 className="insight-title">{article.title}</h3>
+                  <p className="insight-excerpt">{article.excerpt}</p>
                 </div>
-                <div className="insight-meta">
-                  <span className="mono-tag accent-gold-ink">
-                    {article.category}
-                  </span>
-                  <span className="mono-tag">{article.readTime}</span>
+                <div className="insight-footer depth-z-2">
+                  <span className="meta-tag">{article.date}</span>
+                  <button
+                    type="button"
+                    className="text-action-btn"
+                    onClick={() => onOpenArticle(article.id)}
+                  >
+                    <span>Read essay</span>
+                    <ArrowRight
+                      size={15}
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
+                  </button>
                 </div>
-                <h3 className="insight-title">{article.title}</h3>
-              </div>
-              <div className="insight-footer">
-                <span className="mono-tag">{article.date}</span>
-                <button
-                  type="button"
-                  className="text-action-btn"
-                  onClick={() => onOpenArticle(article.id)}
-                >
-                  <span>Read Essay</span>
-                  <ArrowRight
-                    size={15}
-                    strokeWidth={1.25}
-                    aria-hidden="true"
-                  />
-                </button>
-              </div>
-            </article>
-          ))}
+              </TiltSurface>
+            );
+          })}
         </div>
       </div>
     </section>

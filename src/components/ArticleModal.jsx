@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 
 export function ArticleModal({ article, onClose, onNavigate }) {
   const dialogRef = useRef(null);
@@ -29,7 +29,7 @@ export function ArticleModal({ article, onClose, onNavigate }) {
   return (
     <dialog
       ref={dialogRef}
-      className="article-dialog"
+      className="article-dialog surface-stone surface-stone--paper"
       id="article-modal"
       aria-labelledby="article-modal-title"
       onClose={onClose}
@@ -39,18 +39,18 @@ export function ArticleModal({ article, onClose, onNavigate }) {
         <article className="article-modal-panel">
           <div className="article-modal-header">
             <div className="article-modal-meta">
-              <span className="mono-tag accent-gold-ink">
+              <span className="meta-tag meta-tag--accent">
                 {displayedArticle.category}
               </span>
-              <span className="mono-tag">{displayedArticle.readTime}</span>
+              <span className="meta-tag">{displayedArticle.readTime}</span>
             </div>
             <button
               type="button"
-              className="icon-btn icon-btn--bordered"
+              className="icon-btn"
               aria-label="Close article"
               onClick={onClose}
             >
-              <X size={18} strokeWidth={1.25} aria-hidden="true" />
+              <X size={18} strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>
 
@@ -60,19 +60,6 @@ export function ArticleModal({ article, onClose, onNavigate }) {
           <p className="article-modal-date">
             Published {displayedArticle.date} · Phonixe Media Editorial Desk
           </p>
-
-          {displayedArticle.image ? (
-            <div className="article-modal-media">
-              <img
-                src={displayedArticle.image}
-                alt={displayedArticle.imageAlt}
-                style={{ objectPosition: displayedArticle.imagePosition }}
-                fetchPriority="low"
-                width={720}
-                height={405}
-              />
-            </div>
-          ) : null}
 
           <div className="article-modal-content">
             {displayedArticle.body.map((paragraph) => (
@@ -86,14 +73,15 @@ export function ArticleModal({ article, onClose, onNavigate }) {
             </p>
             <a
               href="#contact"
-              className="btn-pill btn-pill--dark btn-pill--sm"
+              className="btn btn--primary btn--sm"
               onClick={(e) => {
                 e.preventDefault();
                 onClose();
                 onNavigate("contact");
               }}
             >
-              Book a Strategy Call
+              <span>Book a strategy call</span>
+              <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
             </a>
           </div>
         </article>
