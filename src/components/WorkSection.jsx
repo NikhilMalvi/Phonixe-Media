@@ -8,8 +8,6 @@ import { TiltSurface } from "./TiltSurface";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const WORK_TONES = ["gold", "sapphire", "copper", "emerald"];
-
 export function WorkSection({ onOpenCase, onNavigate }) {
   const pinRef = useRef(null);
   const viewportRef = useRef(null);
@@ -48,9 +46,9 @@ export function WorkSection({ onOpenCase, onNavigate }) {
           const cardCenter = rect.left + rect.width * 0.5;
           const norm = Math.max(-1.15, Math.min(1.15, (cardCenter - vpCenter) / maxDist));
           const absNorm = Math.min(1, Math.abs(norm));
-          const rotY = norm * -8.5;
-          const tz = -absNorm * 42 + 12;
-          const sc = 1 - absNorm * 0.045;
+          const rotY = norm * -4.2;
+          const tz = -absNorm * 18 + 6;
+          const sc = 1 - absNorm * 0.025;
 
           slot.style.transform = `perspective(1200px) rotateY(${rotY.toFixed(
             2
@@ -58,7 +56,7 @@ export function WorkSection({ onOpenCase, onNavigate }) {
 
           const img = slot.querySelector(".artboard-photo-card img");
           if (img) {
-            img.style.setProperty("--work-parallax-x", `${(-norm * 14).toFixed(1)}px`);
+            img.style.setProperty("--work-parallax-x", `${(-norm * 10).toFixed(1)}px`);
           }
         });
       };
@@ -140,7 +138,7 @@ export function WorkSection({ onOpenCase, onNavigate }) {
             <div>
               <p className="eyebrow">01 · Selected work</p>
               <h2 className="section-heading" data-reveal-headline>
-                Client <span className="display-highlight--copper">mandates</span>
+                Client mandates
               </h2>
             </div>
 
@@ -181,64 +179,65 @@ export function WorkSection({ onOpenCase, onNavigate }) {
             onScroll={handleViewportScroll}
           >
             <div className="work-track" ref={trackRef}>
-              {CASE_STUDIES.map((study, idx) => {
-                const tone = WORK_TONES[idx % WORK_TONES.length];
-                return (
-                  <div className="work-card-slot" key={study.id}>
-                    <TiltSurface
-                      as="article"
-                      className={`work-card premium-container premium-container--${tone}`}
-                      maxTilt={4.5}
+              {CASE_STUDIES.map((study) => (
+                <div className="work-card-slot" key={study.id}>
+                  <TiltSurface
+                    as="article"
+                    className="work-card premium-container"
+                    maxTilt={3}
+                    hoverScale={1.005}
+                  >
+                    <button
+                      type="button"
+                      className="work-card-trigger"
+                      aria-label={`View case study for ${study.client}`}
+                      onClick={() => onOpenCase(study.id)}
                     >
-                      <button
-                        type="button"
-                        className="work-card-trigger"
-                        aria-label={`View case study for ${study.client}`}
-                        onClick={() => onOpenCase(study.id)}
-                      >
-                        <div className="work-visual depth-z-1">
-                          <WorkArtboard
-                            visualMeta={study.visualMeta}
-                            image={study.image}
-                            imagePosition={study.imagePosition}
-                          />
-                        </div>
-                        <div className="work-card-body depth-z-1">
-                          <div>
-                            <div className="work-card-meta">
-                              <span className="meta-tag meta-tag--accent">
-                                {study.code}
-                              </span>
-                              <span className="meta-tag">{study.serviceFocus}</span>
-                            </div>
-                            <h3 className="work-card-title">{study.client}</h3>
-                            <p className="work-card-industry">{study.industry}</p>
-                          </div>
-                          <div className="work-card-outcome">
-                            <span>{study.outcomeShort}</span>
-                            <span className="work-card-cta">
-                              Case study
-                              <ArrowUpRight
-                                size={14}
-                                strokeWidth={1.5}
-                                aria-hidden="true"
-                              />
+                      <div className="work-visual">
+                        <WorkArtboard
+                          visualMeta={study.visualMeta}
+                          image={study.image}
+                          imagePosition={study.imagePosition}
+                        />
+                      </div>
+                      <div className="work-card-body">
+                        <div>
+                          <div className="work-card-meta">
+                            <span className="meta-tag meta-tag--accent">
+                              {study.code}
+                            </span>
+                            <span className="meta-tag work-card-focus">
+                              {study.serviceFocus}
                             </span>
                           </div>
+                          <h3 className="work-card-title">{study.client}</h3>
+                          <p className="work-card-industry">{study.industry}</p>
                         </div>
-                      </button>
-                    </TiltSurface>
-                  </div>
-                );
-              })}
+                        <div className="work-card-outcome">
+                          <span>{study.outcomeShort}</span>
+                          <span className="work-card-cta">
+                            Case study
+                            <ArrowUpRight
+                              size={16}
+                              strokeWidth={1.5}
+                              aria-hidden="true"
+                            />
+                          </span>
+                        </div>
+                      </div>
+                    </button>
+                  </TiltSurface>
+                </div>
+              ))}
 
               <div className="work-card-slot work-card-slot--end">
                 <TiltSurface
                   as="aside"
                   className="work-end-card surface-stone"
-                  maxTilt={4.5}
+                  maxTilt={3}
+                  hoverScale={1.005}
                 >
-                  <div className="depth-z-1">
+                  <div>
                     <span className="meta-tag meta-tag--accent">
                       Next discipline
                     </span>
@@ -250,7 +249,7 @@ export function WorkSection({ onOpenCase, onNavigate }) {
                       retainers or reserve a strategy call.
                     </p>
                   </div>
-                  <div className="depth-z-2">
+                  <div>
                     <a
                       href="#services"
                       className="btn btn--primary btn--sm"
@@ -260,7 +259,7 @@ export function WorkSection({ onOpenCase, onNavigate }) {
                       }}
                     >
                       <span>Explore retainers</span>
-                      <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                      <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
                     </a>
                   </div>
                 </TiltSurface>

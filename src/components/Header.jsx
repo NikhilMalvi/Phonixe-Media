@@ -26,26 +26,37 @@ export function Header({
   }, []);
 
   useEffect(() => {
-    if (!("IntersectionObserver" in window)) return undefined;
+    const updateActiveSection = () => {
+      const scrollBottom = window.innerHeight + window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight > 0 && scrollBottom >= docHeight - 40) {
+        setActiveNav("contact");
+        return;
+      }
 
-    const sectionElements = SECTION_IDS.map((id) =>
-      document.getElementById(id)
-    ).filter(Boolean);
-    if (!sectionElements.length) return undefined;
+      const threshold = window.innerHeight * 0.4;
+      let current = SECTION_IDS[0];
+      for (let i = 0; i < SECTION_IDS.length; i += 1) {
+        const el = document.getElementById(SECTION_IDS[i]);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= threshold) {
+          current = SECTION_IDS[i];
+        }
+      }
+      setActiveNav(current);
+    };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveNav(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
-    );
-
-    sectionElements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("scrollend", updateActiveSection, {
+      passive: true,
+    });
+    window.addEventListener("resize", updateActiveSection, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("scrollend", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
   }, []);
 
   useEffect(() => {
@@ -119,9 +130,9 @@ export function Header({
               onClick={onToggleTheme}
             >
               {isLight ? (
-                <Moon size={14} strokeWidth={1.5} aria-hidden="true" />
+                <Moon size={16} strokeWidth={1.5} aria-hidden="true" />
               ) : (
-                <Sun size={14} strokeWidth={1.5} aria-hidden="true" />
+                <Sun size={16} strokeWidth={1.5} aria-hidden="true" />
               )}
               <span className="theme-toggle-label">
                 {isLight ? "Obsidian" : "Daylight"}
@@ -134,7 +145,7 @@ export function Header({
               onClick={(e) => handleLinkClick(e, "contact")}
             >
               <span>Book a strategy call</span>
-              <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
+              <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
             </a>
 
             <button
@@ -145,7 +156,7 @@ export function Header({
               aria-controls="mobile-drawer"
               onClick={() => setMobileOpen(true)}
             >
-              <Menu size={18} strokeWidth={1.5} aria-hidden="true" />
+              <Menu size={16} strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -179,7 +190,7 @@ export function Header({
               aria-label="Close navigation menu"
               onClick={() => setMobileOpen(false)}
             >
-              <X size={18} strokeWidth={1.5} aria-hidden="true" />
+              <X size={16} strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>
 

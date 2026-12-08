@@ -69,7 +69,6 @@ export function RetainerCube3D() {
           }
         }}
       >
-        <div className="retainer-cube-aura" aria-hidden="true" />
         <div className="retainer-cube-scroll-rig">
           <div className="retainer-cube-body">
             <div className="cube-face cube-face--front">

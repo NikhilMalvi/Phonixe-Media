@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CASE_STUDIES, INSIGHTS, SERVICES } from "./data/agencyData";
 import { useEditorialChoreography } from "./hooks/useEditorialChoreography";
 import { Header } from "./components/Header";
@@ -36,37 +37,52 @@ export default function App() {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
+  const getNaturalScrollTheme = useCallback(() => {
+    if (window.scrollY <= 60) return "dark";
+    const processEl = document.getElementById("process-band");
+    if (!processEl) return "dark";
+    const insightsEl = document.getElementById("insights");
+    const enterLightThreshold = window.innerHeight * 0.52;
+    const returnDarkThreshold = window.innerHeight * 0.22;
+    const processTop = processEl.getBoundingClientRect().top;
+    const insightsTop = insightsEl
+      ? insightsEl.getBoundingClientRect().top
+      : Number.POSITIVE_INFINITY;
+    const inLightBand =
+      processTop <= enterLightThreshold && insightsTop > returnDarkThreshold;
+    return inLightBand ? "light" : "dark";
+  }, []);
+
   useEffect(() => {
     if (themeLocked) return undefined;
 
     const evaluateScrollPolarity = () => {
-      const processEl = document.getElementById("process-band");
-      if (!processEl) return;
-      const insightsEl = document.getElementById("insights");
-      const enterLightThreshold = window.innerHeight * 0.56;
-      const returnDarkThreshold = window.innerHeight * 0.52;
-      const processTop = processEl.getBoundingClientRect().top;
-      const insightsTop = insightsEl
-        ? insightsEl.getBoundingClientRect().top
-        : Number.POSITIVE_INFINITY;
-      const inLightBand =
-        processTop <= enterLightThreshold && insightsTop > returnDarkThreshold;
-      setTheme(inLightBand ? "light" : "dark");
+      setTheme(getNaturalScrollTheme());
     };
 
     evaluateScrollPolarity();
     window.addEventListener("scroll", evaluateScrollPolarity, { passive: true });
+    window.addEventListener("scrollend", evaluateScrollPolarity, {
+      passive: true,
+    });
     window.addEventListener("resize", evaluateScrollPolarity, { passive: true });
+    ScrollTrigger.addEventListener("refresh", evaluateScrollPolarity);
     return () => {
       window.removeEventListener("scroll", evaluateScrollPolarity);
+      window.removeEventListener("scrollend", evaluateScrollPolarity);
       window.removeEventListener("resize", evaluateScrollPolarity);
+      ScrollTrigger.removeEventListener("refresh", evaluateScrollPolarity);
     };
-  }, [themeLocked]);
+  }, [themeLocked, getNaturalScrollTheme]);
 
   const handleToggleTheme = useCallback(() => {
-    setThemeLocked(true);
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
-  }, []);
+    setTheme((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      const natural = getNaturalScrollTheme();
+      setThemeLocked(next !== natural);
+      return next;
+    });
+  }, [getNaturalScrollTheme]);
 
   useEffect(() => {
     return () => {

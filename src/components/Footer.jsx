@@ -113,7 +113,7 @@ export function Footer({ onNavigate }) {
             onClick={(e) => handleLink(e, "home")}
           >
             <span>Back to top</span>
-            <ArrowUp size={14} strokeWidth={1.5} aria-hidden="true" />
+            <ArrowUp size={16} strokeWidth={1.5} aria-hidden="true" />
           </a>
         </div>
       </div>

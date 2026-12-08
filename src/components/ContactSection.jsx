@@ -115,8 +115,7 @@ export function ContactSection({
           <div>
             <p className="eyebrow">06 · Contact</p>
             <h2 className="section-heading" data-reveal-headline>
-              Begin with a{" "}
-              <span className="display-highlight">focused audit</span>
+              Begin with a focused audit
             </h2>
           </div>
           <p className="section-intro" data-reveal>
@@ -129,14 +128,15 @@ export function ContactSection({
           <div className="contact-channels">
             <TiltSurface
               as="div"
-              className="channel-block premium-container premium-container--gold"
-              maxTilt={3.5}
+              className="channel-block premium-container"
+              maxTilt={3}
+              hoverScale={1.005}
             >
               <div className="channel-card-top depth-z-1">
                 <span className="meta-tag meta-tag--accent">
                   New business &amp; press
                 </span>
-                <Mail size={17} strokeWidth={1.5} aria-hidden="true" />
+                <Mail size={16} strokeWidth={1.5} aria-hidden="true" />
               </div>
               <h3 className="channel-title depth-z-2">Email desk</h3>
               <div className="email-row depth-z-1">
@@ -153,9 +153,9 @@ export function ContactSection({
                   onClick={handleCopyEmail}
                 >
                   {copied ? (
-                    <Check size={14} strokeWidth={1.5} aria-hidden="true" />
+                    <Check size={16} strokeWidth={1.5} aria-hidden="true" />
                   ) : (
-                    <Copy size={14} strokeWidth={1.5} aria-hidden="true" />
+                    <Copy size={16} strokeWidth={1.5} aria-hidden="true" />
                   )}
                   <span>{copied ? "Copied" : "Copy"}</span>
                 </button>
@@ -164,14 +164,15 @@ export function ContactSection({
 
             <TiltSurface
               as="div"
-              className="channel-block premium-container premium-container--emerald"
-              maxTilt={3.5}
+              className="channel-block premium-container"
+              maxTilt={3}
+              hoverScale={1.005}
             >
               <div className="channel-card-top depth-z-1">
-                <span className="meta-tag meta-tag--emerald">
+                <span className="meta-tag">
                   Direct messaging
                 </span>
-                <MessageCircle size={17} strokeWidth={1.5} aria-hidden="true" />
+                <MessageCircle size={16} strokeWidth={1.5} aria-hidden="true" />
               </div>
               <h3 className="channel-title depth-z-2">WhatsApp studio desk</h3>
               <p className="channel-desc depth-z-1">
@@ -191,7 +192,7 @@ export function ContactSection({
           </div>
 
           <div className="inquiry-bezel">
-            <div className="inquiry-panel premium-container premium-container--gold">
+            <div className="inquiry-panel premium-container">
               {confirmationSummary ? (
                 <div className="form-confirmation" aria-live="polite">
                   <p className="eyebrow">Inquiry received</p>

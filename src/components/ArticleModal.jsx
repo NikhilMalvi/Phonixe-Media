@@ -50,7 +50,7 @@ export function ArticleModal({ article, onClose, onNavigate }) {
               aria-label="Close article"
               onClick={onClose}
             >
-              <X size={18} strokeWidth={1.5} aria-hidden="true" />
+              <X size={16} strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>
 
@@ -81,7 +81,7 @@ export function ArticleModal({ article, onClose, onNavigate }) {
               }}
             >
               <span>Book a strategy call</span>
-              <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
+              <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
             </a>
           </div>
         </article>

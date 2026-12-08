@@ -55,7 +55,7 @@ export function CaseStudyDrawer({ study, onClose, onNavigate }) {
               aria-label="Close case study drawer"
               onClick={onClose}
             >
-              <X size={18} strokeWidth={1.5} aria-hidden="true" />
+              <X size={16} strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>
 
@@ -147,7 +147,7 @@ export function CaseStudyDrawer({ study, onClose, onNavigate }) {
                 }}
               >
                 <span>Discuss similar mandate</span>
-                <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
               </a>
             </div>
           </div>

@@ -1,8 +1,6 @@
 import { FOUNDERS, PRINCIPLES } from "../data/agencyData";
 import { TiltSurface } from "./TiltSurface";
 
-const PRINCIPLE_TONES = ["gold", "emerald", "sapphire"];
-
 export function AboutSection() {
   return (
     <section id="about" className="section-block about-section">
@@ -11,8 +9,7 @@ export function AboutSection() {
           <div>
             <p className="eyebrow">03 · About</p>
             <h2 className="section-heading" data-reveal-headline>
-              Built around craft and{" "}
-              <span className="display-highlight">commercial math</span>
+              Built around craft and commercial math
             </h2>
           </div>
           <p className="section-intro" data-reveal>
@@ -25,24 +22,27 @@ export function AboutSection() {
         <dl className="studio-ledger" data-reveal data-reveal-stagger>
           <TiltSurface
             as="div"
-            className="studio-ledger-card premium-container premium-container--gold"
-            maxTilt={3.5}
+            className="studio-ledger-card premium-container"
+            maxTilt={3}
+            hoverScale={1.005}
           >
             <dt className="meta-tag depth-z-1">Founded</dt>
             <dd className="depth-z-2">2022 · Mumbai &amp; Bengaluru</dd>
           </TiltSurface>
           <TiltSurface
             as="div"
-            className="studio-ledger-card premium-container premium-container--emerald"
-            maxTilt={3.5}
+            className="studio-ledger-card premium-container"
+            maxTilt={3}
+            hoverScale={1.005}
           >
             <dt className="meta-tag depth-z-1">Partner cap</dt>
             <dd className="depth-z-2">Maximum 10 active retainers</dd>
           </TiltSurface>
           <TiltSurface
             as="div"
-            className="studio-ledger-card premium-container premium-container--sapphire"
-            maxTilt={3.5}
+            className="studio-ledger-card premium-container"
+            maxTilt={3}
+            hoverScale={1.005}
           >
             <dt className="meta-tag depth-z-1">Markets served</dt>
             <dd className="depth-z-2">India, UK, Singapore &amp; North America</dd>
@@ -50,25 +50,23 @@ export function AboutSection() {
         </dl>
 
         <div className="principles-grid" data-reveal data-reveal-stagger>
-          {PRINCIPLES.map((principle, idx) => {
-            const tone = PRINCIPLE_TONES[idx % PRINCIPLE_TONES.length];
-            return (
-              <TiltSurface
-                as="article"
-                key={principle.code}
-                className={`principle-card premium-container premium-container--${tone}`}
-                maxTilt={4}
-              >
-                <span className={`meta-tag meta-tag--${tone} depth-z-1`}>
-                  {principle.code}
-                </span>
-                <h3 className="principle-title depth-z-2">{principle.title}</h3>
-                <p className="principle-desc depth-z-1">
-                  {principle.description}
-                </p>
-              </TiltSurface>
-            );
-          })}
+          {PRINCIPLES.map((principle) => (
+            <TiltSurface
+              as="article"
+              key={principle.code}
+              className="principle-card premium-container"
+              maxTilt={3}
+              hoverScale={1.005}
+            >
+              <span className="meta-tag meta-tag--accent depth-z-1">
+                {principle.code}
+              </span>
+              <h3 className="principle-title depth-z-2">{principle.title}</h3>
+              <p className="principle-desc depth-z-1">
+                {principle.description}
+              </p>
+            </TiltSurface>
+          ))}
         </div>
 
         <div className="founders-header">
@@ -79,27 +77,25 @@ export function AboutSection() {
         </div>
 
         <div className="founders-grid" data-reveal data-reveal-stagger>
-          {FOUNDERS.map((founder, idx) => (
+          {FOUNDERS.map((founder) => (
             <TiltSurface
               as="article"
               key={founder.name}
-              className={`founder-card premium-container premium-container--${
-                idx === 0 ? "gold" : "copper"
-              }`}
+              className="founder-card premium-container"
               tabIndex={0}
-              maxTilt={3.8}
+              maxTilt={2.5}
+              hoverScale={1.004}
             >
-              <div className="founder-photo-wrap depth-z-1">
+              <div className="founder-photo-wrap">
                 <img
                   src={founder.image}
                   alt={founder.imageAlt}
                   className="founder-photo"
                   width={480}
                   height={640}
-                  loading="lazy"
                 />
               </div>
-              <div className="founder-info depth-z-2">
+              <div className="founder-info">
                 <div>
                   <h4 className="founder-name">{founder.name}</h4>
                   <p className="founder-role">{founder.role}</p>

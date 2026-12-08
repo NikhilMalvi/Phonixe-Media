@@ -7,24 +7,18 @@ import {
 import { Phoenix3DStage } from "./Phoenix3DStage";
 import { TiltSurface } from "./TiltSurface";
 
-const RESULT_THEMES = [
-  { tone: "gold", tag: "Organic" },
-  { tone: "emerald", tag: "Efficiency" },
-  { tone: "sapphire", tag: "Pipeline" },
-  { tone: "copper", tag: "Retention" },
-];
+const RESULT_TAGS = ["Organic", "Efficiency", "Pipeline", "Retention"];
 
 export function HomeSection({ theme = "dark", onNavigate }) {
   return (
     <section id="home" className="hero-section">
-      <div className="hero-dawn-veil" aria-hidden="true" />
-
-      {/* 1.1 Hero Fold — Scoped 3D Architectural Stage + Crisp Typography */}
+      {/* 1.1 Hero Fold — Scoped 3D Architectural Stage + Typography */}
       <div className="container hero-fold">
         <div className="hero-grid">
           <div className="hero-content">
             <p className="live-status-line">
-              <span className="live-dot" aria-hidden="true" />
+              <span className="status-gem" aria-hidden="true" />
+              <span className="meta-tag meta-tag--accent">00</span>
               <span>Accepting new brand mandates</span>
             </p>
 
@@ -95,17 +89,14 @@ export function HomeSection({ theme = "dark", onNavigate }) {
         </div>
       </div>
 
-      {/* 1.3 Jewel-Tone 3D Performance Monoliths */}
+      {/* 1.3 Performance Ledger */}
       <div className="results-band" id="results-band">
         <div className="container">
           <div className="section-head-split">
             <div>
               <p className="eyebrow">Measured performance</p>
               <h2 className="section-heading" data-reveal-headline>
-                Built to compound organic reach and{" "}
-                <span className="display-highlight--emerald">
-                  paid efficiency
-                </span>
+                Built to compound organic reach and paid efficiency
               </h2>
             </div>
             <p className="section-intro" data-reveal>
@@ -116,25 +107,27 @@ export function HomeSection({ theme = "dark", onNavigate }) {
 
           <div className="results-grid" data-reveal data-reveal-stagger>
             {RESULTS_METRICS.map((metric, idx) => {
-              const itemTheme = RESULT_THEMES[idx % RESULT_THEMES.length];
+              const tag = RESULT_TAGS[idx % RESULT_TAGS.length];
               return (
                 <TiltSurface
                   as="article"
                   key={metric.label}
-                  className={`result-card premium-container premium-container--${itemTheme.tone}`}
-                  maxTilt={5.5}
+                  className="result-card premium-container"
+                  maxTilt={3.5}
                 >
                   <div className="result-card-top depth-z-1">
-                    <span
-                      className={`result-chip result-chip--${itemTheme.tone}`}
-                    >
-                      {itemTheme.tag}
-                    </span>
+                    <span className="meta-tag meta-tag--accent">{tag}</span>
                     <span className="meta-tag">0{idx + 1}</span>
                   </div>
 
                   <p
-                    className={`result-figure result-figure--${itemTheme.tone} depth-z-2`}
+                    className={`result-figure${
+                      idx === 1
+                        ? " result-figure--accent"
+                        : idx === 3
+                          ? " result-figure--patina"
+                          : ""
+                    } depth-z-2`}
                     data-counter-target={metric.target}
                     data-counter-suffix={metric.suffix}
                     data-counter-decimals={metric.decimals}

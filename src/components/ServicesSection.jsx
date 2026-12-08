@@ -42,8 +42,7 @@ export function ServicesSection({
           <div>
             <p className="eyebrow">02 · Services</p>
             <h2 className="section-heading" data-reveal-headline>
-              Retainers engineered for{" "}
-              <span className="display-highlight--sapphire">outcomes</span>
+              Retainers engineered for outcomes
             </h2>
           </div>
           <p className="section-intro" data-reveal>
@@ -119,7 +118,7 @@ export function ServicesSection({
                 }}
               >
                 <span>Inquire for this service</span>
-                <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
               </a>
             </div>
           </div>

@@ -3,8 +3,6 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { PROCESS_STEPS, TESTIMONIALS } from "../data/agencyData";
 import { TiltSurface } from "./TiltSurface";
 
-const STEP_TONES = ["gold", "emerald", "sapphire", "copper"];
-
 export function ProcessSection() {
   const [testimonialIndex, setTestimonialIndex] = useState(0);
   const activeTestimonial = TESTIMONIALS[testimonialIndex];
@@ -26,8 +24,7 @@ export function ProcessSection() {
           <div>
             <p className="eyebrow">Operating cadence</p>
             <h2 className="section-heading" data-reveal-headline>
-              From audit to{" "}
-              <span className="display-highlight">disciplined scale</span>
+              From audit to disciplined scale
             </h2>
           </div>
           <p className="section-intro" data-reveal>
@@ -42,29 +39,27 @@ export function ProcessSection() {
           </div>
 
           <ol className="process-row-grid" data-reveal data-reveal-stagger>
-            {PROCESS_STEPS.map((item, idx) => {
-              const tone = STEP_TONES[idx % STEP_TONES.length];
-              return (
-                <TiltSurface
-                  as="li"
-                  key={item.step}
-                  className={`process-step-card premium-container premium-container--${tone}`}
-                  maxTilt={5.2}
-                >
-                  <div className="process-step-header depth-z-1">
-                    <span className={`meta-tag meta-tag--${tone}`}>
-                      {item.step}
-                    </span>
-                    <span
-                      className={`process-step-orb process-step-orb--${tone}`}
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <h3 className="process-title depth-z-2">{item.title}</h3>
-                  <p className="process-detail depth-z-1">{item.detail}</p>
-                </TiltSurface>
-              );
-            })}
+            {PROCESS_STEPS.map((item, idx) => (
+              <TiltSurface
+                as="li"
+                key={item.step}
+                className="process-step-card premium-container"
+                maxTilt={3}
+                hoverScale={1.005}
+              >
+                <div className="process-step-header depth-z-1">
+                  <span className="meta-tag meta-tag--accent">
+                    {item.step}
+                  </span>
+                  <span
+                    className={`process-step-orb${idx === 0 ? " is-lead" : ""}`}
+                    aria-hidden="true"
+                  />
+                </div>
+                <h3 className="process-title depth-z-2">{item.title}</h3>
+                <p className="process-detail depth-z-1">{item.detail}</p>
+              </TiltSurface>
+            ))}
           </ol>
         </div>
 
@@ -82,8 +77,8 @@ export function ProcessSection() {
             <TiltSurface
               as="div"
               className="testimonials-frame surface-stone"
-              maxTilt={3}
-              hoverScale={1.008}
+              maxTilt={2.2}
+              hoverScale={1.004}
             >
               <div className="testimonials-top depth-z-1">
                 <p className="eyebrow">Client perspective</p>

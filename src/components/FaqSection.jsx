@@ -35,8 +35,7 @@ export function FaqSection({ onNavigate }) {
           <div className="faq-intro-col">
             <p className="eyebrow">05 · Common questions</p>
             <h2 className="section-heading" id="faq-heading" data-reveal-headline>
-              Questions founders ask before{" "}
-              <span className="display-highlight">partnering</span>
+              Questions founders ask before partnering
             </h2>
             <p className="section-intro faq-intro-copy" data-reveal>
               Clear terms on launch timelines, founder time, production, and
@@ -53,18 +52,19 @@ export function FaqSection({ onNavigate }) {
                 }}
               >
                 <span>Ask a specific question</span>
-                <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
+                <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
               </a>
             </div>
 
             <TiltSurface
               as="aside"
-              className="faq-vault-card premium-container premium-container--sapphire"
-              maxTilt={5}
+              className="faq-vault-card premium-container"
+              maxTilt={3.5}
+              hoverScale={1.005}
               data-reveal
             >
               <div className="faq-vault-head depth-z-1">
-                <span className="meta-tag meta-tag--sapphire">
+                <span className="meta-tag meta-tag--accent">
                   Retainer terms vault
                 </span>
                 <span className="meta-tag">Scroll-synced 3D</span>

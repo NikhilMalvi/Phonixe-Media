@@ -3,34 +3,34 @@ import * as THREE from "three";
 
 const DISCIPLINE_THEMES = {
   "social-media-management": {
-    color: 0xe6be64,
-    rimColor: 0x3dd6a4,
-    label: "Gold engine",
-    fallbackBg: "linear-gradient(135deg, #e6be64 0%, #8c6419 100%)",
+    color: 0xe9c162,
+    rimColor: 0xc9864b,
+    label: "Brass cadence",
+    fallbackBg: "linear-gradient(135deg, #e9c162 0%, #8a5c16 100%)",
   },
   "content-strategy": {
-    color: 0x3dd6a4,
-    rimColor: 0x6ea8fe,
-    label: "Emerald blueprint",
-    fallbackBg: "linear-gradient(135deg, #3dd6a4 0%, #15664b 100%)",
+    color: 0xd4be94,
+    rimColor: 0xe9c162,
+    label: "Parchment blueprint",
+    fallbackBg: "linear-gradient(135deg, #d4be94 0%, #6d6149 100%)",
   },
   "personal-branding": {
-    color: 0x6ea8fe,
-    rimColor: 0xe6be64,
-    label: "Sapphire thesis",
-    fallbackBg: "linear-gradient(135deg, #6ea8fe 0%, #24488a 100%)",
+    color: 0x34b596,
+    rimColor: 0xe9c162,
+    label: "Jade authority",
+    fallbackBg: "linear-gradient(135deg, #34b596 0%, #145e4d 100%)",
   },
   "meta-ads": {
-    color: 0xe58f65,
-    rimColor: 0xe6be64,
-    label: "Copper velocity",
-    fallbackBg: "linear-gradient(135deg, #e58f65 0%, #8f3e1d 100%)",
+    color: 0xc9864b,
+    rimColor: 0xe9c162,
+    label: "Bronze scale",
+    fallbackBg: "linear-gradient(135deg, #c9864b 0%, #70401e 100%)",
   },
 };
 
-const DARK_BG = new THREE.Color(0x080a10);
-const LIGHT_BG = new THREE.Color(0xefeae0);
-const DARK_WIRE = new THREE.Color(0xf5f2eb);
+const DARK_BG = new THREE.Color(0x090b11);
+const LIGHT_BG = new THREE.Color(0xf3ece0);
+const DARK_WIRE = new THREE.Color(0xf6f3ec);
 const LIGHT_WIRE = new THREE.Color(0x11131a);
 
 /**
@@ -179,19 +179,37 @@ export function DisciplinePrism3D({ theme = "dark", serviceId }) {
     resizeObserver.observe(container);
 
     let isVisible = true;
+    let themeBlend = themeTargetRef.current;
+
+    const applyPrismAtmosphere = (blend) => {
+      bgColor.copy(DARK_BG).lerp(LIGHT_BG, blend);
+      wireMat.color.copy(DARK_WIRE).lerp(LIGHT_WIRE, blend);
+      wireMat.opacity = 0.14 + blend * 0.06;
+      ambient.intensity = 1.0 + blend * 0.45;
+    };
+
     const visibilityObserver = new IntersectionObserver(
       (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
+        const nextVisible = entries[0]?.isIntersecting ?? true;
+        if (!isVisible && nextVisible) {
+          themeBlend = themeTargetRef.current;
+          applyPrismAtmosphere(themeBlend);
+          renderer.render(scene, camera);
+        }
+        isVisible = nextVisible;
       },
-      { threshold: 0.05 }
+      { threshold: 0.01 }
     );
     visibilityObserver.observe(container);
 
     let rafId = 0;
     let currentAngle = 0;
-    let themeBlend = themeTargetRef.current;
     let scrollSpin = 0.5;
     const clock = new THREE.Clock();
+
+    applyPrismAtmosphere(themeBlend);
+    coreMesh.rotation.set(0.3, 0, 0.15);
+    renderer.render(scene, camera);
 
     const animate = () => {
       rafId = window.requestAnimationFrame(animate);
@@ -199,11 +217,9 @@ export function DisciplinePrism3D({ theme = "dark", serviceId }) {
 
       const t = clock.getElapsedTime();
       const targetBlend = themeTargetRef.current;
-      themeBlend += (targetBlend - themeBlend) * (prefersReduced ? 1 : 0.08);
-      bgColor.copy(DARK_BG).lerp(LIGHT_BG, themeBlend);
-      wireMat.color.copy(DARK_WIRE).lerp(LIGHT_WIRE, themeBlend);
-      wireMat.opacity = 0.16 + themeBlend * 0.06;
-      ambient.intensity = 1.0 + themeBlend * 0.5;
+      themeBlend += (targetBlend - themeBlend) * (prefersReduced ? 1 : 0.24);
+      if (Math.abs(targetBlend - themeBlend) < 0.005) themeBlend = targetBlend;
+      applyPrismAtmosphere(themeBlend);
 
       const rect = container.getBoundingClientRect();
       const vh = window.innerHeight || 900;
@@ -216,28 +232,28 @@ export function DisciplinePrism3D({ theme = "dark", serviceId }) {
       pointer.y += (pointer.ty - pointer.y) * 0.08;
       currentAngle += (stateRef.current.targetAngle - currentAngle) * 0.08;
 
-      const spin = prefersReduced ? 0 : t * 0.45;
+      const spin = prefersReduced ? 0 : t * 0.42;
       const clampedMid = Math.max(0, Math.min(1, scrollSpin));
-      camera.position.z = 4.4 - Math.sin(clampedMid * Math.PI) * 0.34;
+      camera.position.z = 4.4 - Math.sin(clampedMid * Math.PI) * 0.28;
 
       coreMesh.rotation.set(
         0.3 +
-          pointer.y * 0.35 +
-          (scrollSpin - 0.5) * 0.78 +
-          (prefersReduced ? 0 : Math.sin(t * 0.6) * 0.12),
-        spin + currentAngle + pointer.x * 0.45 + scrollSpin * 1.9,
-        0.15 + (scrollSpin - 0.5) * 0.24
+          pointer.y * 0.3 +
+          (scrollSpin - 0.5) * 0.7 +
+          (prefersReduced ? 0 : Math.sin(t * 0.6) * 0.1),
+        spin + currentAngle + pointer.x * 0.4 + scrollSpin * 1.7,
+        0.15 + (scrollSpin - 0.5) * 0.2
       );
-      wireMesh.scale.setScalar(1 + Math.sin(clampedMid * Math.PI) * 0.065);
+      wireMesh.scale.setScalar(1 + Math.sin(clampedMid * Math.PI) * 0.05);
       wireMesh.rotation.set(
         -coreMesh.rotation.x * 0.55,
-        -spin * 0.65 - scrollSpin * 1.15,
+        -spin * 0.6 - scrollSpin * 1.0,
         0
       );
       ringMesh.rotation.set(
-        Math.PI * 0.36 + (scrollSpin - 0.5) * 0.5,
-        0.4 + pointer.x * 0.22,
-        prefersReduced ? 0 : t * 0.32 + scrollSpin * 1.25
+        Math.PI * 0.36 + (scrollSpin - 0.5) * 0.45,
+        0.4 + pointer.x * 0.2,
+        prefersReduced ? 0 : t * 0.28 + scrollSpin * 1.1
       );
 
       renderer.render(scene, camera);

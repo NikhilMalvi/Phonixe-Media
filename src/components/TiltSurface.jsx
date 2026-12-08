@@ -1,14 +1,14 @@
 import { useRef } from "react";
 
 /**
- * Tactile 3D gallery plaque container with cursor-tracked perspective tilt,
- * directional specular sheen, metallic edge glint, and Z-layer depth separation.
+ * Tactile 3D surface container with restraint-calibrated perspective tilt and
+ * directional studio light sheen on desktop hover.
  */
 export function TiltSurface({
   as: Component = "div",
   className = "",
-  maxTilt = 6,
-  hoverScale = 1.014,
+  maxTilt = 3.5,
+  hoverScale = 1.006,
   children,
   ...rest
 }) {
@@ -30,10 +30,9 @@ export function TiltSurface({
 
     el.style.transform = `perspective(1100px) rotateX(${rotX.toFixed(
       2
-    )}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-5px) scale3d(${hoverScale}, ${hoverScale}, 1)`;
+    )}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-2px) scale3d(${hoverScale}, ${hoverScale}, 1)`;
     el.style.setProperty("--sheen-x", `${(px * 100).toFixed(1)}%`);
     el.style.setProperty("--sheen-y", `${(py * 100).toFixed(1)}%`);
-    el.style.setProperty("--glint-angle", `${(135 + nx * 42 - ny * 26).toFixed(1)}deg`);
   };
 
   const handlePointerLeave = () => {
@@ -41,7 +40,6 @@ export function TiltSurface({
     if (!el) return;
     el.style.transform =
       "perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px) scale3d(1, 1, 1)";
-    el.style.setProperty("--glint-angle", "140deg");
   };
 
   return (
@@ -52,7 +50,6 @@ export function TiltSurface({
       onPointerLeave={handlePointerLeave}
       {...rest}
     >
-      <span className="tilt-surface__edge" aria-hidden="true" />
       <span className="tilt-surface__sheen" aria-hidden="true" />
       {children}
     </Component>

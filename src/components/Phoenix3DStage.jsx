@@ -26,7 +26,7 @@ function createStudioEnvTexture() {
         Math.exp(-Math.pow((v - 0.54) / 0.16, 2)) *
         Math.exp(-Math.pow((u - 0.22) / 0.12, 2));
 
-      const leftEmeraldRim =
+      const leftSoftRim =
         Math.exp(-Math.pow((v - 0.55) / 0.16, 2)) *
         Math.exp(-Math.pow((u - 0.8) / 0.11, 2));
 
@@ -34,9 +34,9 @@ function createStudioEnvTexture() {
         Math.exp(-Math.pow((v - 0.22) / 0.14, 2)) *
         Math.exp(-Math.pow((u - 0.5) / 0.34, 2));
 
-      r += frontSoftbox * 238 + rightSoftbox * 226 + leftEmeraldRim * 82 + floorBounce * 90;
-      g += frontSoftbox * 214 + rightSoftbox * 190 + leftEmeraldRim * 190 + floorBounce * 80;
-      b += frontSoftbox * 168 + rightSoftbox * 124 + leftEmeraldRim * 175 + floorBounce * 58;
+      r += frontSoftbox * 238 + rightSoftbox * 224 + leftSoftRim * 145 + floorBounce * 86;
+      g += frontSoftbox * 214 + rightSoftbox * 194 + leftSoftRim * 142 + floorBounce * 76;
+      b += frontSoftbox * 168 + rightSoftbox * 140 + leftSoftRim * 150 + floorBounce * 62;
 
       data[idx] = Math.min(255, Math.round(r));
       data[idx + 1] = Math.min(255, Math.round(g));
@@ -50,33 +50,6 @@ function createStudioEnvTexture() {
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.needsUpdate = true;
   return tex;
-}
-
-function createParticleTexture() {
-  const size = 128;
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return null;
-
-  const grad = ctx.createRadialGradient(
-    size / 2,
-    size / 2,
-    0,
-    size / 2,
-    size / 2,
-    size / 2
-  );
-  grad.addColorStop(0, "rgba(244, 214, 138, 0.95)");
-  grad.addColorStop(0.45, "rgba(224, 184, 90, 0.35)");
-  grad.addColorStop(1, "rgba(0, 0, 0, 0)");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, size, size);
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.needsUpdate = true;
-  return texture;
 }
 
 function toOrientedVectors(pts, expectClockwise) {
@@ -104,50 +77,47 @@ const FINISH_PRESETS = {
   brass: {
     label: "Champagne brass",
     shortLabel: "Brass",
-    coreColor: 0xf2cd72,
-    coreEmissive: 0x261a04,
-    coreMetalness: 0.9,
-    coreRoughness: 0.17,
-    crestColor: 0xffe6a6,
-    crestEmissive: 0x332408,
-    chassisColor: 0x2d2212,
-    ringColor: 0xe6be64,
-    gemColor: 0x3dd6a4,
+    coreColor: 0xf3cc6f,
+    coreEmissive: 0x2a1c05,
+    coreMetalness: 0.92,
+    coreRoughness: 0.16,
+    crestColor: 0xffe8ad,
+    crestEmissive: 0x332206,
+    chassisColor: 0x2b2011,
+    ringColor: 0xe9c162,
   },
-  emerald: {
-    label: "Emerald jade",
-    shortLabel: "Emerald",
-    coreColor: 0x289a78,
-    coreEmissive: 0x062119,
-    coreMetalness: 0.86,
-    coreRoughness: 0.18,
-    crestColor: 0xe6be64,
-    crestEmissive: 0x2a1d06,
-    chassisColor: 0x10211c,
-    ringColor: 0x3dd6a4,
-    gemColor: 0xe6be64,
+  bronze: {
+    label: "Smoked bronze",
+    shortLabel: "Bronze",
+    coreColor: 0xc77e48,
+    coreEmissive: 0x241207,
+    coreMetalness: 0.89,
+    coreRoughness: 0.2,
+    crestColor: 0xebc092,
+    crestEmissive: 0x2b1809,
+    chassisColor: 0x23160f,
+    ringColor: 0xc9864b,
   },
   obsidian: {
     label: "Obsidian steel",
     shortLabel: "Obsidian",
-    coreColor: 0x4b5368,
-    coreEmissive: 0x0b0f18,
-    coreMetalness: 0.92,
+    coreColor: 0x525d78,
+    coreEmissive: 0x0d1220,
+    coreMetalness: 0.93,
     coreRoughness: 0.18,
-    crestColor: 0x6ea8fe,
-    crestEmissive: 0x122038,
-    chassisColor: 0x12151f,
-    ringColor: 0x6ea8fe,
-    gemColor: 0xe58f65,
+    crestColor: 0xcad3e3,
+    crestEmissive: 0x182032,
+    chassisColor: 0x111520,
+    ringColor: 0xa4b0c7,
   },
 };
 
-const DARK_BG = new THREE.Color(0x080a10);
-const LIGHT_BG = new THREE.Color(0xefeae0);
-const DARK_PLINTH = new THREE.Color(0x141720);
-const LIGHT_PLINTH = new THREE.Color(0xe3dccb);
-const DARK_RING_SEC = new THREE.Color(0x2d3548);
-const LIGHT_RING_SEC = new THREE.Color(0x8a8374);
+const DARK_BG = new THREE.Color(0x090b11);
+const LIGHT_BG = new THREE.Color(0xf3ece0);
+const DARK_PLINTH = new THREE.Color(0x111520);
+const LIGHT_PLINTH = new THREE.Color(0xe5dbc8);
+const DARK_RING_SEC = new THREE.Color(0x283044);
+const LIGHT_RING_SEC = new THREE.Color(0x9b8e78);
 
 export function Phoenix3DStage({ theme = "dark" }) {
   const containerRef = useRef(null);
@@ -184,7 +154,6 @@ export function Phoenix3DStage({ theme = "dark" }) {
     mats.crestMat.emissive.setHex(preset.crestEmissive);
     mats.chassisMat.color.setHex(preset.chassisColor);
     mats.ringPrimaryMat.color.setHex(preset.ringColor);
-    mats.gemMat.color.setHex(preset.gemColor);
   }, [finish]);
 
   useEffect(() => {
@@ -234,23 +203,23 @@ export function Phoenix3DStage({ theme = "dark" }) {
       scene.environmentIntensity = 1.4;
     }
 
-    const frontKey = new THREE.DirectionalLight(0xfff1d0, 2.95);
+    const frontKey = new THREE.DirectionalLight(0xfff2d2, 3.1);
     frontKey.position.set(2.4, 4.4, 6.2);
     scene.add(frontKey);
 
-    const leftFrontFill = new THREE.DirectionalLight(0xffe09e, 1.75);
+    const leftFrontFill = new THREE.DirectionalLight(0xffe19c, 1.75);
     leftFrontFill.position.set(-3.2, 1.6, 5.2);
     scene.add(leftFrontFill);
 
-    const emeraldRim = new THREE.DirectionalLight(0x4de8b4, 1.6);
-    emeraldRim.position.set(-4.6, 2.2, -3.2);
-    scene.add(emeraldRim);
+    const warmBronzeRim = new THREE.DirectionalLight(0xd98a52, 1.65);
+    warmBronzeRim.position.set(-4.6, 2.2, -3.2);
+    scene.add(warmBronzeRim);
 
-    const sapphireRim = new THREE.DirectionalLight(0x6ea8fe, 1.45);
-    sapphireRim.position.set(4.4, -1.0, -3.6);
-    scene.add(sapphireRim);
+    const coolStoneRim = new THREE.DirectionalLight(0xa8d4c8, 1.25);
+    coolStoneRim.position.set(4.4, -1.0, -3.6);
+    scene.add(coolStoneRim);
 
-    const ambientGlow = new THREE.HemisphereLight(0xf6e6be, 0x162229, 0.9);
+    const ambientGlow = new THREE.HemisphereLight(0xf8e9c4, 0x141824, 0.96);
     scene.add(ambientGlow);
 
     const initialPreset = FINISH_PRESETS.brass;
@@ -297,15 +266,6 @@ export function Phoenix3DStage({ theme = "dark" }) {
       envMapIntensity: 1.15,
     });
 
-    const gemMat = new THREE.MeshPhysicalMaterial({
-      color: initialPreset.gemColor,
-      metalness: 0.25,
-      roughness: 0.1,
-      clearcoat: 1.0,
-      reflectivity: 0.95,
-      envMapIntensity: 1.7,
-    });
-
     const plinthMat = new THREE.MeshStandardMaterial({
       color: DARK_PLINTH.clone(),
       metalness: 0.38,
@@ -318,7 +278,6 @@ export function Phoenix3DStage({ theme = "dark" }) {
       crestMat,
       chassisMat,
       ringPrimaryMat,
-      gemMat,
     };
 
     const disposableGeometries = [];
@@ -394,41 +353,24 @@ export function Phoenix3DStage({ theme = "dark" }) {
       phoenixGroup.add(pieceGroup);
     });
 
-    const outerRingGeo = new THREE.TorusGeometry(2.08, 0.018, 20, 128);
+    const outerRingGeo = new THREE.TorusGeometry(2.08, 0.015, 20, 128);
     const outerRing = new THREE.Mesh(outerRingGeo, ringPrimaryMat);
     outerRing.rotation.set(Math.PI * 0.38, -0.28, 0);
     sculptureRoot.add(outerRing);
 
-    const innerRingGeo = new THREE.TorusGeometry(1.78, 0.014, 16, 112);
+    const innerRingGeo = new THREE.TorusGeometry(1.78, 0.012, 16, 112);
     const innerRing = new THREE.Mesh(innerRingGeo, ringSecondaryMat);
     innerRing.rotation.set(-Math.PI * 0.32, 0.42, 0);
     sculptureRoot.add(innerRing);
 
-    const gemGeo = new THREE.OctahedronGeometry(0.11, 0);
-    const tickGeo = new THREE.BoxGeometry(0.025, 0.075, 0.025);
-    disposableGeometries.push(outerRingGeo, innerRingGeo, gemGeo, tickGeo);
-
-    for (let i = 0; i < 12; i += 1) {
-      const angle = (i / 12) * Math.PI * 2;
-      if (i % 4 === 0) {
-        const gem = new THREE.Mesh(gemGeo, gemMat);
-        gem.position.set(Math.cos(angle) * 2.08, Math.sin(angle) * 2.08, 0);
-        gem.rotation.set(angle, angle * 0.5, 0);
-        outerRing.add(gem);
-      } else {
-        const tick = new THREE.Mesh(tickGeo, ringPrimaryMat);
-        tick.position.set(Math.cos(angle) * 2.08, Math.sin(angle) * 2.08, 0);
-        tick.rotation.z = angle + Math.PI / 2;
-        outerRing.add(tick);
-      }
-    }
+    disposableGeometries.push(outerRingGeo, innerRingGeo);
 
     const plinthGroup = new THREE.Group();
     plinthGroup.position.y = -1.66;
     scene.add(plinthGroup);
 
     const plinthBaseGeo = new THREE.CylinderGeometry(1.42, 1.56, 0.24, 64);
-    const plinthCollarGeo = new THREE.TorusGeometry(1.42, 0.016, 14, 96);
+    const plinthCollarGeo = new THREE.TorusGeometry(1.42, 0.014, 14, 96);
     const plinthCapGeo = new THREE.CylinderGeometry(1.16, 1.24, 0.1, 64);
 
     disposableGeometries.push(plinthBaseGeo, plinthCollarGeo, plinthCapGeo);
@@ -443,45 +385,6 @@ export function Phoenix3DStage({ theme = "dark" }) {
     const plinthCap = new THREE.Mesh(plinthCapGeo, plinthMat);
     plinthCap.position.y = 0.17;
     plinthGroup.add(plinthCap);
-
-    // Cross-fading Dark & Light Floor Grids
-    const darkGrid = new THREE.GridHelper(18, 28, 0x2f3b52, 0x161a26);
-    darkGrid.position.y = -1.8;
-    darkGrid.material.transparent = true;
-    darkGrid.material.opacity = 1;
-    scene.add(darkGrid);
-
-    const lightGrid = new THREE.GridHelper(18, 28, 0xbab19b, 0xdad2bf);
-    lightGrid.position.y = -1.799;
-    lightGrid.material.transparent = true;
-    lightGrid.material.opacity = 0;
-    scene.add(lightGrid);
-
-    const particleCount = 56;
-    const positions = new Float32Array(particleCount * 3);
-    for (let i = 0; i < particleCount; i += 1) {
-      positions[i * 3] = (Math.random() - 0.5) * 6.4;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 4.4;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 3.6;
-    }
-    const particleGeo = new THREE.BufferGeometry();
-    particleGeo.setAttribute(
-      "position",
-      new THREE.BufferAttribute(positions, 3)
-    );
-    disposableGeometries.push(particleGeo);
-
-    const particleTex = createParticleTexture();
-    const particleMat = new THREE.PointsMaterial({
-      size: 0.065,
-      map: particleTex,
-      transparent: true,
-      opacity: 0.5,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-    });
-    const particles = new THREE.Points(particleGeo, particleMat);
-    scene.add(particles);
 
     const hoverTarget = { x: 0, y: 0 };
     const hoverCurrent = { x: 0, y: 0 };
@@ -546,18 +449,39 @@ export function Phoenix3DStage({ theme = "dark" }) {
     resizeObserver.observe(container);
 
     let isVisible = true;
+    let themeBlend = themeTargetRef.current;
+
+    const applyAtmosphere = (blend) => {
+      bgColor.copy(DARK_BG).lerp(LIGHT_BG, blend);
+      fog.color.copy(bgColor);
+      plinthMat.color.copy(DARK_PLINTH).lerp(LIGHT_PLINTH, blend);
+      ringSecondaryMat.color
+        .copy(DARK_RING_SEC)
+        .lerp(LIGHT_RING_SEC, blend);
+      ambientGlow.intensity = 0.92 + blend * 0.48;
+    };
+
     const visibilityObserver = new IntersectionObserver(
       (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
+        const nextVisible = entries[0]?.isIntersecting ?? true;
+        if (!isVisible && nextVisible) {
+          themeBlend = themeTargetRef.current;
+          applyAtmosphere(themeBlend);
+          renderer.render(scene, camera);
+        }
+        isVisible = nextVisible;
       },
-      { threshold: 0.02 }
+      { threshold: 0.01 }
     );
     visibilityObserver.observe(container);
 
     let rafId = 0;
-    let themeBlend = themeTargetRef.current;
     let scrollFactor = 0;
     const clock = new THREE.Clock();
+
+    applyAtmosphere(themeBlend);
+    camera.lookAt(0, -0.08, 0);
+    renderer.render(scene, camera);
 
     const renderFrame = () => {
       rafId = window.requestAnimationFrame(renderFrame);
@@ -574,22 +498,11 @@ export function Phoenix3DStage({ theme = "dark" }) {
           );
       scrollFactor += (targetScroll - scrollFactor) * 0.08;
 
-      // Smooth Dark <-> Light 3D Atmosphere Interpolation
+      // Fast-synced Dark <-> Light Studio Atmosphere
       const targetBlend = themeTargetRef.current;
-      themeBlend += (targetBlend - themeBlend) * (prefersReduced ? 1 : 0.08);
-
-      bgColor.copy(DARK_BG).lerp(LIGHT_BG, themeBlend);
-      fog.color.copy(bgColor);
-      plinthMat.color.copy(DARK_PLINTH).lerp(LIGHT_PLINTH, themeBlend);
-      ringSecondaryMat.color
-        .copy(DARK_RING_SEC)
-        .lerp(LIGHT_RING_SEC, themeBlend);
-      darkGrid.material.opacity = 1 - themeBlend;
-      lightGrid.material.opacity = themeBlend;
-      darkGrid.position.z = scrollFactor * 0.85;
-      lightGrid.position.z = scrollFactor * 0.85;
-      particleMat.opacity = 0.5 * (1 - themeBlend * 0.65);
-      ambientGlow.intensity = 0.9 + themeBlend * 0.5;
+      themeBlend += (targetBlend - themeBlend) * (prefersReduced ? 1 : 0.24);
+      if (Math.abs(targetBlend - themeBlend) < 0.005) themeBlend = targetBlend;
+      applyAtmosphere(themeBlend);
 
       hoverCurrent.x += (hoverTarget.x - hoverCurrent.x) * 0.07;
       hoverCurrent.y += (hoverTarget.y - hoverCurrent.y) * 0.07;
@@ -598,40 +511,39 @@ export function Phoenix3DStage({ theme = "dark" }) {
       ds.yawOffset += (ds.targetYawOffset - ds.yawOffset) * 0.09;
       ds.pitchOffset += (ds.targetPitchOffset - ds.pitchOffset) * 0.09;
 
-      const idleFloat = prefersReduced ? 0 : Math.sin(elapsed * 0.9) * 0.055;
-      const idleYaw = prefersReduced ? 0 : Math.sin(elapsed * 0.5) * 0.14;
+      const idleFloat = prefersReduced ? 0 : Math.sin(elapsed * 0.9) * 0.04;
+      const idleYaw = prefersReduced ? 0 : Math.sin(elapsed * 0.5) * 0.1;
 
       camera.position.set(
-        scrollFactor * 0.42,
-        0.44 - scrollFactor * 0.26,
-        7.0 - scrollFactor * 0.82
+        scrollFactor * 0.36,
+        0.44 - scrollFactor * 0.22,
+        7.0 - scrollFactor * 0.65
       );
 
-      phoenixGroup.position.y = idleFloat + scrollFactor * 0.16;
+      phoenixGroup.position.y = idleFloat + scrollFactor * 0.12;
       phoenixGroup.rotation.set(
-        0.08 + hoverCurrent.y * 0.12 + ds.pitchOffset + scrollFactor * 0.14,
-        -0.18 + hoverCurrent.x * 0.22 + idleYaw + ds.yawOffset + scrollFactor * 0.62,
-        scrollFactor * -0.05
+        0.08 + hoverCurrent.y * 0.1 + ds.pitchOffset + scrollFactor * 0.1,
+        -0.18 + hoverCurrent.x * 0.18 + idleYaw + ds.yawOffset + scrollFactor * 0.45,
+        scrollFactor * -0.04
       );
 
       if (!prefersReduced) {
-        const wingWave = Math.sin(elapsed * 1.15) * 0.022;
+        const wingWave = Math.sin(elapsed * 1.15) * 0.018;
         for (let i = 0; i < wingPieces.length; i += 1) {
           const wp = wingPieces[i];
           wp.group.rotation.y =
             wp.side *
             (0.09 * wp.order +
-              scrollFactor * 0.13 * wp.order +
+              scrollFactor * 0.1 * wp.order +
               wingWave * (1 + wp.order * 0.15));
         }
 
-        outerRing.rotation.x = Math.PI * 0.38 - scrollFactor * 0.3;
-        outerRing.rotation.z = elapsed * 0.14 + scrollFactor * 1.05;
-        innerRing.rotation.z = -elapsed * 0.18 - scrollFactor * 1.38;
-        particles.rotation.y = elapsed * 0.03 + scrollFactor * 0.4;
+        outerRing.rotation.x = Math.PI * 0.38 - scrollFactor * 0.24;
+        outerRing.rotation.z = elapsed * 0.1 + scrollFactor * 0.85;
+        innerRing.rotation.z = -elapsed * 0.12 - scrollFactor * 1.1;
       }
 
-      camera.lookAt(0, -0.08 + scrollFactor * 0.06, 0);
+      camera.lookAt(0, -0.08 + scrollFactor * 0.05, 0);
       renderer.render(scene, camera);
     };
     renderFrame();
@@ -648,17 +560,12 @@ export function Phoenix3DStage({ theme = "dark" }) {
 
       disposableGeometries.forEach((g) => g.dispose());
       envTexture.dispose();
-      particleTex?.dispose();
       coreMat.dispose();
       crestMat.dispose();
       chassisMat.dispose();
       ringPrimaryMat.dispose();
       ringSecondaryMat.dispose();
-      gemMat.dispose();
       plinthMat.dispose();
-      particleMat.dispose();
-      darkGrid.dispose();
-      lightGrid.dispose();
       renderer.dispose();
     };
   }, []);
@@ -684,7 +591,6 @@ export function Phoenix3DStage({ theme = "dark" }) {
           onPointerMove={handleFallbackMove}
           onPointerLeave={() => setFallbackTilt({ x: 0, y: 0 })}
         >
-          <div className="fallback-plinth-grid" aria-hidden="true" />
           <div
             className="fallback-ring fallback-ring--outer"
             aria-hidden="true"
@@ -738,7 +644,7 @@ export function Phoenix3DStage({ theme = "dark" }) {
                 aria-label="Reset 3D camera angle"
                 onClick={handleResetAngle}
               >
-                <RotateCcw size={13} strokeWidth={1.5} aria-hidden="true" />
+                <RotateCcw size={16} strokeWidth={1.5} aria-hidden="true" />
               </button>
             ) : null}
           </div>

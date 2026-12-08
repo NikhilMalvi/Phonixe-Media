@@ -36,11 +36,23 @@ export function useEditorialChoreography(isModalOpen) {
       gsap.ticker.lagSmoothing(0);
     }
 
-    // Reveal elements reliably with IntersectionObserver so anchor jumps never leave content hidden
+    // Reveal elements reliably across scroll, Lenis, resize, and GSAP pin refreshes
     const revealEls = Array.from(
       document.querySelectorAll("[data-reveal], [data-reveal-headline]")
     );
     let revealObserver = null;
+
+    const handleScrollVisibility = () => {
+      const threshold = window.innerHeight * 1.35;
+      revealEls.forEach((el) => {
+        if (el.classList.contains("is-revealed")) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= threshold) {
+          el.classList.add("is-revealed");
+          revealObserver?.unobserve(el);
+        }
+      });
+    };
 
     if (prefersReduced || !("IntersectionObserver" in window)) {
       revealEls.forEach((el) => el.classList.add("is-revealed"));
@@ -54,12 +66,12 @@ export function useEditorialChoreography(isModalOpen) {
             }
           });
         },
-        { rootMargin: "0px 0px -4% 0px", threshold: 0.01 }
+        { rootMargin: "240px 0px 240px 0px", threshold: 0 }
       );
 
       revealEls.forEach((el) => {
         const rect = el.getBoundingClientRect();
-        if (rect.top <= window.innerHeight * 1.05) {
+        if (rect.top <= window.innerHeight * 1.35) {
           el.classList.add("is-revealed");
         } else {
           revealObserver.observe(el);
@@ -67,18 +79,13 @@ export function useEditorialChoreography(isModalOpen) {
       });
     }
 
-    // Also mark any elements above current scroll position as revealed after anchor jumps
-    const handleScrollVisibility = () => {
-      revealEls.forEach((el) => {
-        if (el.classList.contains("is-revealed")) return;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= window.innerHeight * 1.05) {
-          el.classList.add("is-revealed");
-          revealObserver?.unobserve(el);
-        }
-      });
-    };
     window.addEventListener("scroll", handleScrollVisibility, { passive: true });
+    window.addEventListener("scrollend", handleScrollVisibility, {
+      passive: true,
+    });
+    window.addEventListener("resize", handleScrollVisibility, { passive: true });
+    ScrollTrigger.addEventListener("refresh", handleScrollVisibility);
+    lenis?.on("scroll", handleScrollVisibility);
 
     const ctx = gsap.context(() => {
       if (prefersReduced) return;
@@ -92,7 +99,7 @@ export function useEditorialChoreography(isModalOpen) {
 
         gsap.to(state, {
           val: targetVal,
-          duration: 1.2,
+          duration: 1.0,
           ease: "power2.out",
           scrollTrigger: {
             trigger: "#results-band",
@@ -112,17 +119,14 @@ export function useEditorialChoreography(isModalOpen) {
         });
       });
 
-      // 2. Hero Fold 3D Depth Drift (Desktop)
+      // 2. Hero Stage Gentle Vertical Drift
       const heroStage = document.querySelector(".hero-stage-shell");
-      const heroCapabilityBar = document.querySelector(".hero-capability-bar");
       if (heroStage) {
         gsap.fromTo(
           heroStage,
-          { rotateX: 0, rotateY: 0, y: 0 },
+          { y: 0 },
           {
-            rotateX: 4,
-            rotateY: -5,
-            y: -22,
+            y: -14,
             ease: "none",
             scrollTrigger: {
               trigger: "#home",
@@ -134,41 +138,8 @@ export function useEditorialChoreography(isModalOpen) {
           }
         );
       }
-      if (heroCapabilityBar) {
-        gsap.to(heroCapabilityBar, {
-          y: -14,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "#home",
-            start: "top top",
-            end: "45% top",
-            scrub: 0.75,
-            refreshPriority: 3,
-          },
-        });
-      }
 
-      // 3. Services 3D Architecture Alignment Scrub
-      const servicesLayout = document.querySelector(".services-layout");
-      if (servicesLayout) {
-        gsap.fromTo(
-          servicesLayout,
-          { "--services-scroll-rx": "4.5deg", "--services-scroll-y": "18px" },
-          {
-            "--services-scroll-rx": "0deg",
-            "--services-scroll-y": "0px",
-            ease: "none",
-            scrollTrigger: {
-              trigger: "#services",
-              start: "top 88%",
-              end: "top 34%",
-              scrub: 0.65,
-            },
-          }
-        );
-      }
-
-      // 4. Process Glowing Conduit Line & Stacked 3D Testimonial Plates
+      // 3. Process Conduit Rail & Calm Stacked Testimonial Plates
       const processConduit = document.getElementById("process-conduit-fill");
       if (processConduit) {
         gsap.fromTo(
@@ -192,11 +163,10 @@ export function useEditorialChoreography(isModalOpen) {
       if (backPlate && midPlate) {
         gsap.fromTo(
           backPlate,
-          { y: -18, scale: 0.91, rotateX: 8 },
+          { y: 4, scale: 0.96 },
           {
-            y: 14,
-            scale: 0.94,
-            rotateX: 0,
+            y: 12,
+            scale: 0.965,
             ease: "none",
             scrollTrigger: {
               trigger: ".testimonials-deck-wrap",
@@ -208,11 +178,10 @@ export function useEditorialChoreography(isModalOpen) {
         );
         gsap.fromTo(
           midPlate,
-          { y: -10, scale: 0.95, rotateX: 5 },
+          { y: 2, scale: 0.98 },
           {
-            y: 7,
-            scale: 0.975,
-            rotateX: 0,
+            y: 6,
+            scale: 0.982,
             ease: "none",
             scrollTrigger: {
               trigger: ".testimonials-deck-wrap",
@@ -224,59 +193,20 @@ export function useEditorialChoreography(isModalOpen) {
         );
       }
 
-      // 5. About Directors Internal Portrait Parallax
-      gsap.utils.toArray(".founder-photo").forEach((img, idx) => {
-        gsap.fromTo(
-          img,
-          { yPercent: -5, scale: 1.07 },
-          {
-            yPercent: 5,
-            scale: 1.03,
-            ease: "none",
-            scrollTrigger: {
-              trigger: img.closest(".founder-card") || "#about",
-              start: "top 90%",
-              end: "bottom 15%",
-              scrub: 0.75 + idx * 0.1,
-            },
-          }
-        );
-      });
-
-      // 6. FAQ 3D Retainer Cube Continuous Scroll Drive
+      // 4. FAQ 3D Retainer Cube Continuous Scroll Drive
       const faqCubeRig = document.querySelector(".retainer-cube-scroll-rig");
       if (faqCubeRig) {
         gsap.fromTo(
           faqCubeRig,
-          { "--faq-scroll-deg": "-24deg" },
+          { "--faq-scroll-deg": "-18deg" },
           {
-            "--faq-scroll-deg": "204deg",
+            "--faq-scroll-deg": "198deg",
             ease: "none",
             scrollTrigger: {
               trigger: "#faq",
               start: "top 82%",
               end: "bottom 22%",
               scrub: 0.6,
-            },
-          }
-        );
-      }
-
-      // 7. Contact Inquiry Bezel Convergence
-      const inquiryBezel = document.querySelector(".inquiry-bezel");
-      if (inquiryBezel) {
-        gsap.fromTo(
-          inquiryBezel,
-          { "--contact-bezel-ry": "-4deg", "--contact-bezel-y": "18px" },
-          {
-            "--contact-bezel-ry": "0deg",
-            "--contact-bezel-y": "0px",
-            ease: "none",
-            scrollTrigger: {
-              trigger: "#contact",
-              start: "top 88%",
-              end: "top 38%",
-              scrub: 0.7,
             },
           }
         );
@@ -316,6 +246,9 @@ export function useEditorialChoreography(isModalOpen) {
     return () => {
       removeScrollProgressFallback?.();
       window.removeEventListener("scroll", handleScrollVisibility);
+      window.removeEventListener("scrollend", handleScrollVisibility);
+      window.removeEventListener("resize", handleScrollVisibility);
+      ScrollTrigger.removeEventListener("refresh", handleScrollVisibility);
       revealObserver?.disconnect();
       fontCancelled = true;
       window.cancelAnimationFrame(refreshId);
