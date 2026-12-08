@@ -101,12 +101,8 @@ export function Footer({ onNavigate }) {
           </div>
         </div>
 
-        <p className="footer-watermark" aria-hidden="true">
-          PHONIXE MEDIA
-        </p>
-
         <div className="footer-bottom">
-          <p>© 2026 Phonixe Media. All rights reserved.</p>
+          <p>© 2026 Phonixe Media</p>
           <a
             href="#home"
             className="back-to-top"

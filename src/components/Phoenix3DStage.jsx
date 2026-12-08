@@ -77,47 +77,45 @@ const FINISH_PRESETS = {
   brass: {
     label: "Champagne brass",
     shortLabel: "Brass",
-    coreColor: 0xf3cc6f,
-    coreEmissive: 0x2a1c05,
-    coreMetalness: 0.92,
-    coreRoughness: 0.16,
-    crestColor: 0xffe8ad,
-    crestEmissive: 0x332206,
-    chassisColor: 0x2b2011,
-    ringColor: 0xe9c162,
+    coreColor: 0xd9b061,
+    coreEmissive: 0x221704,
+    coreMetalness: 0.9,
+    coreRoughness: 0.18,
+    crestColor: 0xf4dc9c,
+    crestEmissive: 0x2c1e05,
+    chassisColor: 0x282116,
+    ringColor: 0xcfa454,
   },
   bronze: {
     label: "Smoked bronze",
     shortLabel: "Bronze",
-    coreColor: 0xc77e48,
-    coreEmissive: 0x241207,
-    coreMetalness: 0.89,
-    coreRoughness: 0.2,
-    crestColor: 0xebc092,
-    crestEmissive: 0x2b1809,
-    chassisColor: 0x23160f,
-    ringColor: 0xc9864b,
+    coreColor: 0xb57d50,
+    coreEmissive: 0x1e1107,
+    coreMetalness: 0.88,
+    coreRoughness: 0.22,
+    crestColor: 0xe0b78a,
+    crestEmissive: 0x261608,
+    chassisColor: 0x221912,
+    ringColor: 0xb57d50,
   },
   obsidian: {
-    label: "Obsidian steel",
-    shortLabel: "Obsidian",
-    coreColor: 0x525d78,
-    coreEmissive: 0x0d1220,
-    coreMetalness: 0.93,
-    coreRoughness: 0.18,
-    crestColor: 0xcad3e3,
-    crestEmissive: 0x182032,
-    chassisColor: 0x111520,
-    ringColor: 0xa4b0c7,
+    label: "Smoked steel",
+    shortLabel: "Steel",
+    coreColor: 0x5c5c5e,
+    coreEmissive: 0x0f0f10,
+    coreMetalness: 0.92,
+    coreRoughness: 0.2,
+    crestColor: 0xcac6be,
+    crestEmissive: 0x1a1917,
+    chassisColor: 0x1a1917,
+    ringColor: 0x9b968c,
   },
 };
 
-const DARK_BG = new THREE.Color(0x090b11);
-const LIGHT_BG = new THREE.Color(0xf3ece0);
-const DARK_PLINTH = new THREE.Color(0x111520);
-const LIGHT_PLINTH = new THREE.Color(0xe5dbc8);
-const DARK_RING_SEC = new THREE.Color(0x283044);
-const LIGHT_RING_SEC = new THREE.Color(0x9b8e78);
+const DARK_PLINTH = new THREE.Color(0x1b1a17);
+const LIGHT_PLINTH = new THREE.Color(0xe6dfd2);
+const DARK_RING_SEC = new THREE.Color(0x3a3630);
+const LIGHT_RING_SEC = new THREE.Color(0xa69d8e);
 
 export function Phoenix3DStage({ theme = "dark" }) {
   const containerRef = useRef(null);
@@ -168,7 +166,7 @@ export function Phoenix3DStage({ theme = "dark" }) {
     try {
       renderer = new THREE.WebGLRenderer({
         antialias: true,
-        alpha: false,
+        alpha: true,
         powerPreference: "default",
       });
     } catch {
@@ -184,15 +182,11 @@ export function Phoenix3DStage({ theme = "dark" }) {
     const height = Math.max(280, container.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.setSize(width, height);
+    renderer.setClearColor(0x000000, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.28;
+    renderer.toneMappingExposure = 1.24;
 
     const scene = new THREE.Scene();
-    const bgColor = DARK_BG.clone();
-    const fogColor = DARK_BG.clone();
-    scene.background = bgColor;
-    const fog = new THREE.FogExp2(fogColor.getHex(), 0.058);
-    scene.fog = fog;
 
     const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 60);
     camera.position.set(0, 0.44, 7.0);
@@ -215,11 +209,11 @@ export function Phoenix3DStage({ theme = "dark" }) {
     warmBronzeRim.position.set(-4.6, 2.2, -3.2);
     scene.add(warmBronzeRim);
 
-    const coolStoneRim = new THREE.DirectionalLight(0xa8d4c8, 1.25);
+    const coolStoneRim = new THREE.DirectionalLight(0xc2beb6, 1.25);
     coolStoneRim.position.set(4.4, -1.0, -3.6);
     scene.add(coolStoneRim);
 
-    const ambientGlow = new THREE.HemisphereLight(0xf8e9c4, 0x141824, 0.96);
+    const ambientGlow = new THREE.HemisphereLight(0xf2e6cc, 0x161513, 0.96);
     scene.add(ambientGlow);
 
     const initialPreset = FINISH_PRESETS.brass;
@@ -452,13 +446,11 @@ export function Phoenix3DStage({ theme = "dark" }) {
     let themeBlend = themeTargetRef.current;
 
     const applyAtmosphere = (blend) => {
-      bgColor.copy(DARK_BG).lerp(LIGHT_BG, blend);
-      fog.color.copy(bgColor);
       plinthMat.color.copy(DARK_PLINTH).lerp(LIGHT_PLINTH, blend);
       ringSecondaryMat.color
         .copy(DARK_RING_SEC)
         .lerp(LIGHT_RING_SEC, blend);
-      ambientGlow.intensity = 0.92 + blend * 0.48;
+      ambientGlow.intensity = 0.96 + blend * 0.45;
     };
 
     const visibilityObserver = new IntersectionObserver(
@@ -617,10 +609,10 @@ export function Phoenix3DStage({ theme = "dark" }) {
       <div className="hero-stage-hud">
         <span className="hero-stage-badge">
           <span className="hero-stage-badge-full">
-            {fallbackMode ? "Studio emblem" : "Interactive 3D · Drag to orbit"}
+            {fallbackMode ? "Studio emblem" : "Drag to orbit"}
           </span>
           <span className="hero-stage-badge-compact">
-            {fallbackMode ? "3D Crest" : "Drag"}
+            {fallbackMode ? "Emblem" : "Drag"}
           </span>
         </span>
 

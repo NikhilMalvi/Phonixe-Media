@@ -7,7 +7,7 @@ export function AboutSection() {
       <div className="container">
         <div className="section-head-split">
           <div>
-            <p className="eyebrow">03 · About</p>
+            <p className="eyebrow">About</p>
             <h2 className="section-heading" data-reveal-headline>
               Built around craft and commercial math
             </h2>
@@ -20,52 +20,29 @@ export function AboutSection() {
         </div>
 
         <dl className="studio-ledger" data-reveal data-reveal-stagger>
-          <TiltSurface
-            as="div"
-            className="studio-ledger-card premium-container"
-            maxTilt={3}
-            hoverScale={1.005}
-          >
-            <dt className="meta-tag depth-z-1">Founded</dt>
-            <dd className="depth-z-2">2022 · Mumbai &amp; Bengaluru</dd>
-          </TiltSurface>
-          <TiltSurface
-            as="div"
-            className="studio-ledger-card premium-container"
-            maxTilt={3}
-            hoverScale={1.005}
-          >
-            <dt className="meta-tag depth-z-1">Partner cap</dt>
-            <dd className="depth-z-2">Maximum 10 active retainers</dd>
-          </TiltSurface>
-          <TiltSurface
-            as="div"
-            className="studio-ledger-card premium-container"
-            maxTilt={3}
-            hoverScale={1.005}
-          >
-            <dt className="meta-tag depth-z-1">Markets served</dt>
-            <dd className="depth-z-2">India, UK, Singapore &amp; North America</dd>
-          </TiltSurface>
+          <div className="studio-ledger-item">
+            <dt className="meta-tag">Founded</dt>
+            <dd>2022 · Mumbai &amp; Bengaluru</dd>
+          </div>
+          <div className="studio-ledger-item">
+            <dt className="meta-tag">Partner cap</dt>
+            <dd>Maximum 10 active retainers</dd>
+          </div>
+          <div className="studio-ledger-item">
+            <dt className="meta-tag">Markets served</dt>
+            <dd>India, UK, Singapore &amp; North America</dd>
+          </div>
         </dl>
 
         <div className="principles-grid" data-reveal data-reveal-stagger>
           {PRINCIPLES.map((principle) => (
-            <TiltSurface
-              as="article"
-              key={principle.code}
-              className="principle-card premium-container"
-              maxTilt={3}
-              hoverScale={1.005}
-            >
-              <span className="meta-tag meta-tag--accent depth-z-1">
+            <article key={principle.code} className="principle-column">
+              <span className="meta-tag meta-tag--accent">
                 {principle.code}
               </span>
-              <h3 className="principle-title depth-z-2">{principle.title}</h3>
-              <p className="principle-desc depth-z-1">
-                {principle.description}
-              </p>
-            </TiltSurface>
+              <h3 className="principle-title">{principle.title}</h3>
+              <p className="principle-desc">{principle.description}</p>
+            </article>
           ))}
         </div>
 

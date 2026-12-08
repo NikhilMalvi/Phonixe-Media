@@ -33,13 +33,12 @@ export function FaqSection({ onNavigate }) {
       <div className="container">
         <div className="faq-layout">
           <div className="faq-intro-col">
-            <p className="eyebrow">05 · Common questions</p>
+            <p className="eyebrow">Common questions</p>
             <h2 className="section-heading" id="faq-heading" data-reveal-headline>
               Questions founders ask before partnering
             </h2>
             <p className="section-intro faq-intro-copy" data-reveal>
-              Clear terms on launch timelines, founder time, production, and
-              account ownership.
+              Terms on launch cadence, founder time, production, and ownership
             </p>
 
             <div data-reveal>
@@ -63,13 +62,13 @@ export function FaqSection({ onNavigate }) {
               hoverScale={1.005}
               data-reveal
             >
-              <div className="faq-vault-head depth-z-1">
+              <div className="faq-vault-head">
                 <span className="meta-tag meta-tag--accent">
-                  Retainer terms vault
+                  Retainer terms
                 </span>
-                <span className="meta-tag">Scroll-synced 3D</span>
+                <span className="meta-tag">Interactive 3D</span>
               </div>
-              <div className="depth-z-2">
+              <div>
                 <RetainerCube3D />
               </div>
             </TiltSurface>

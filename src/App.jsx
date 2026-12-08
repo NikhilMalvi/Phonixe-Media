@@ -122,12 +122,6 @@ export default function App() {
         Skip to main content
       </a>
 
-      <div
-        className="scroll-progress-bar"
-        id="global-scroll-progress"
-        aria-hidden="true"
-      />
-
       <Header
         theme={theme}
         onToggleTheme={handleToggleTheme}

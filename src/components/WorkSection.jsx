@@ -136,7 +136,7 @@ export function WorkSection({ onOpenCase, onNavigate }) {
         <div className="container">
           <div className="work-header-row">
             <div>
-              <p className="eyebrow">01 · Selected work</p>
+              <p className="eyebrow">Selected work</p>
               <h2 className="section-heading" data-reveal-headline>
                 Client mandates
               </h2>
@@ -144,8 +144,8 @@ export function WorkSection({ onOpenCase, onNavigate }) {
 
             <div className="work-controls-col">
               <p className="section-intro">
-                Four client engagements across skincare, fintech leadership,
-                apparel, and hospitality. Select any card for the full breakdown.
+                Four engagements across skincare, fintech, apparel, and
+                hospitality
               </p>
               <div className="work-nav-bar">
                 <span className="meta-tag">
@@ -195,7 +195,6 @@ export function WorkSection({ onOpenCase, onNavigate }) {
                     >
                       <div className="work-visual">
                         <WorkArtboard
-                          visualMeta={study.visualMeta}
                           image={study.image}
                           imagePosition={study.imagePosition}
                         />

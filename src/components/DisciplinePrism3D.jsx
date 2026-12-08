@@ -3,35 +3,35 @@ import * as THREE from "three";
 
 const DISCIPLINE_THEMES = {
   "social-media-management": {
-    color: 0xe9c162,
-    rimColor: 0xc9864b,
+    color: 0xcfa454,
+    rimColor: 0x9e7d3b,
     label: "Brass cadence",
-    fallbackBg: "linear-gradient(135deg, #e9c162 0%, #8a5c16 100%)",
+    fallbackBg: "#cfa454",
   },
   "content-strategy": {
-    color: 0xd4be94,
-    rimColor: 0xe9c162,
-    label: "Parchment blueprint",
-    fallbackBg: "linear-gradient(135deg, #d4be94 0%, #6d6149 100%)",
+    color: 0xd6cab6,
+    rimColor: 0xcfa454,
+    label: "Editorial matrix",
+    fallbackBg: "#d6cab6",
   },
   "personal-branding": {
-    color: 0x34b596,
-    rimColor: 0xe9c162,
-    label: "Jade authority",
-    fallbackBg: "linear-gradient(135deg, #34b596 0%, #145e4d 100%)",
+    color: 0x8d867c,
+    rimColor: 0xcfa454,
+    label: "Stone authority",
+    fallbackBg: "#8d867c",
   },
   "meta-ads": {
-    color: 0xc9864b,
-    rimColor: 0xe9c162,
+    color: 0xb67d4a,
+    rimColor: 0xcfa454,
     label: "Bronze scale",
-    fallbackBg: "linear-gradient(135deg, #c9864b 0%, #70401e 100%)",
+    fallbackBg: "#b67d4a",
   },
 };
 
-const DARK_BG = new THREE.Color(0x090b11);
-const LIGHT_BG = new THREE.Color(0xf3ece0);
-const DARK_WIRE = new THREE.Color(0xf6f3ec);
-const LIGHT_WIRE = new THREE.Color(0x11131a);
+const DARK_BG = new THREE.Color(0x151412);
+const LIGHT_BG = new THREE.Color(0xf6f2ea);
+const DARK_WIRE = new THREE.Color(0xefece6);
+const LIGHT_WIRE = new THREE.Color(0x1f1b16);
 
 /**
  * Interactive 3D faceted discipline sculpture inside Services that dynamically
@@ -296,7 +296,7 @@ export function DisciplinePrism3D({ theme = "dark", serviceId }) {
           aria-label={`Interactive 3D geometric prism representing ${disciplineTheme.label}`}
         />
       )}
-      <span className="prism-stage-label">{disciplineTheme.label} · 3D</span>
+      <span className="prism-stage-label">{disciplineTheme.label}</span>
     </div>
   );
 }

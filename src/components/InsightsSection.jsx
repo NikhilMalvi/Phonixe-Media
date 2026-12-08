@@ -9,14 +9,14 @@ export function InsightsSection({ onOpenArticle }) {
       <div className="container">
         <div className="section-head-split">
           <div>
-            <p className="eyebrow">04 · Insights</p>
+            <p className="eyebrow">Insights</p>
             <h2 className="section-heading" data-reveal-headline>
               Studio notes and field research
             </h2>
           </div>
           <p className="section-intro" data-reveal>
             Frameworks from active client mandates across organic short-form,
-            positioning, and Meta acquisition.
+            positioning, and Meta acquisition
           </p>
         </div>
 
@@ -29,7 +29,7 @@ export function InsightsSection({ onOpenArticle }) {
               maxTilt={3}
               hoverScale={1.005}
             >
-              <div className="depth-z-1">
+              <div>
                 <div className="insight-diagram-frame">
                   <InsightDiagram type={article.diagram} />
                 </div>
@@ -42,7 +42,7 @@ export function InsightsSection({ onOpenArticle }) {
                 <h3 className="insight-title">{article.title}</h3>
                 <p className="insight-excerpt">{article.excerpt}</p>
               </div>
-              <div className="insight-footer depth-z-2">
+              <div className="insight-footer">
                 <span className="meta-tag">{article.date}</span>
                 <button
                   type="button"

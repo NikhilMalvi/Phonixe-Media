@@ -1,41 +1,43 @@
 import { ArrowRight } from "lucide-react";
-import {
-  HERO_CAPABILITIES,
-  PROOF_BRANDS,
-  RESULTS_METRICS,
-} from "../data/agencyData";
+import { PROOF_BRANDS, RESULTS_METRICS } from "../data/agencyData";
 import { Phoenix3DStage } from "./Phoenix3DStage";
-import { TiltSurface } from "./TiltSurface";
-
-const RESULT_TAGS = ["Organic", "Efficiency", "Pipeline", "Retention"];
 
 export function HomeSection({ theme = "dark", onNavigate }) {
   return (
     <section id="home" className="hero-section">
-      {/* 1.1 Hero Fold — Scoped 3D Architectural Stage + Typography */}
+      {/* Edge-blended architectural darkroom studio scene */}
+      <div className="hero-studio-backdrop" aria-hidden="true">
+        <img
+          src="/assets/hero-studio-scene.jpg"
+          alt=""
+          className="hero-studio-image"
+          width={1920}
+          height={1080}
+          fetchPriority="high"
+        />
+      </div>
+
+      {/* 1.1 Hero Fold — Calm Left Copy + Integrated Studio 3D Stage */}
       <div className="container hero-fold">
         <div className="hero-grid">
           <div className="hero-content">
-            <p className="live-status-line">
-              <span className="status-gem" aria-hidden="true" />
-              <span className="meta-tag meta-tag--accent">00</span>
-              <span>Accepting new brand mandates</span>
+            <p className="hero-eyebrow">
+              Mumbai &amp; Bengaluru · Accepting Q1 retainers
             </p>
 
             <h1 className="hero-title" data-reveal-headline>
-              Build a brand they{" "}
-              <span className="display-highlight">can&apos;t scroll past</span>
+              Content systems and Meta scale for modern consumer brands
             </h1>
 
             <p className="hero-subtitle" data-reveal>
-              Editorial content engines, founder authority systems, and paid
-              Meta acquisition designed under one senior roof.
+              Editorial short-form production, founder positioning, and paid
+              acquisition operated under one senior desk.
             </p>
 
             <div className="hero-actions" data-reveal>
               <a
                 href="#contact"
-                className="btn btn--accent"
+                className="btn btn--primary"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate("contact");
@@ -61,23 +63,13 @@ export function HomeSection({ theme = "dark", onNavigate }) {
 
           <Phoenix3DStage theme={theme} />
         </div>
-
-        <ul className="hero-capability-bar" aria-label="Core studio services">
-          {HERO_CAPABILITIES.map((cap, idx) => (
-            <li key={cap} className="hero-capability-item hero-capability-pill">
-              <span className="meta-tag meta-tag--accent">0{idx + 1}</span>
-              <span>{cap}</span>
-            </li>
-          ))}
-        </ul>
       </div>
 
       {/* 1.2 Partner Roster */}
       <div className="proof-strip" id="proof-band">
         <div className="container proof-inner">
           <p className="proof-caption">
-            Trusted by founders and consumer brands across India and global
-            markets
+            Selected consumer and executive partners across India and UK markets
           </p>
           <ul className="proof-wordmarks" aria-label="Selected client partners">
             {PROOF_BRANDS.map((brand) => (
@@ -89,59 +81,42 @@ export function HomeSection({ theme = "dark", onNavigate }) {
         </div>
       </div>
 
-      {/* 1.3 Performance Ledger */}
+      {/* 1.3 Measured Performance Ledger */}
       <div className="results-band" id="results-band">
         <div className="container">
           <div className="section-head-split">
             <div>
               <p className="eyebrow">Measured performance</p>
               <h2 className="section-heading" data-reveal-headline>
-                Built to compound organic reach and paid efficiency
+                Organic reach paired with paid efficiency
               </h2>
             </div>
             <p className="section-intro" data-reveal>
               Verified delivery across multi-quarter consumer and executive
-              growth retainers.
+              growth retainers
             </p>
           </div>
 
-          <div className="results-grid" data-reveal data-reveal-stagger>
-            {RESULTS_METRICS.map((metric, idx) => {
-              const tag = RESULT_TAGS[idx % RESULT_TAGS.length];
-              return (
-                <TiltSurface
-                  as="article"
-                  key={metric.label}
-                  className="result-card premium-container"
-                  maxTilt={3.5}
+          <div className="results-ledger" data-reveal data-reveal-stagger>
+            {RESULTS_METRICS.map((metric, idx) => (
+              <article key={metric.label} className="result-column">
+                <p
+                  className={`result-figure${
+                    idx === 1 ? " result-figure--accent" : ""
+                  }`}
+                  data-counter-target={metric.target}
+                  data-counter-suffix={metric.suffix}
+                  data-counter-decimals={metric.decimals}
                 >
-                  <div className="result-card-top depth-z-1">
-                    <span className="meta-tag meta-tag--accent">{tag}</span>
-                    <span className="meta-tag">0{idx + 1}</span>
-                  </div>
+                  {metric.figure}
+                </p>
 
-                  <p
-                    className={`result-figure${
-                      idx === 1
-                        ? " result-figure--accent"
-                        : idx === 3
-                          ? " result-figure--patina"
-                          : ""
-                    } depth-z-2`}
-                    data-counter-target={metric.target}
-                    data-counter-suffix={metric.suffix}
-                    data-counter-decimals={metric.decimals}
-                  >
-                    {metric.figure}
-                  </p>
-
-                  <div className="depth-z-1">
-                    <h3 className="result-label">{metric.label}</h3>
-                    <p className="result-context">{metric.context}</p>
-                  </div>
-                </TiltSurface>
-              );
-            })}
+                <div>
+                  <h3 className="result-label">{metric.label}</h3>
+                  <p className="result-context">{metric.context}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </div>

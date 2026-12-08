@@ -40,14 +40,14 @@ export function ServicesSection({
       <div className="container">
         <div className="section-head-split">
           <div>
-            <p className="eyebrow">02 · Services</p>
+            <p className="eyebrow">Services</p>
             <h2 className="section-heading" data-reveal-headline>
               Retainers engineered for outcomes
             </h2>
           </div>
           <p className="section-intro" data-reveal>
-            Inspect each discipline to review its live 3D system model,
-            operating telemetry, and monthly deliverables.
+            Review each discipline’s 3D system model, telemetry benchmarks, and
+            monthly deliverables
           </p>
         </div>
 

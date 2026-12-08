@@ -30,7 +30,7 @@ export const PROOF_BRANDS = [
 export const CASE_STUDIES = [
   {
     id: "client-01",
-    code: "01 · Skincare",
+    code: "Skincare",
     client: "Soraia Botanicals",
     industry: "D2C Skincare & Lifestyle",
     serviceFocus: "Organic Reels & Retention",
@@ -76,7 +76,7 @@ export const CASE_STUDIES = [
   },
   {
     id: "client-02",
-    code: "02 · Fintech",
+    code: "Fintech",
     client: "Aarav Malhotra",
     industry: "Tech & Fintech Founder",
     serviceFocus: "Personal Brand Authority",
@@ -122,7 +122,7 @@ export const CASE_STUDIES = [
   },
   {
     id: "client-03",
-    code: "03 · Apparel",
+    code: "Apparel",
     client: "Kora Loom",
     industry: "Modern Apparel Brand",
     serviceFocus: "Meta Ads & Creative Scaling",
@@ -167,7 +167,7 @@ export const CASE_STUDIES = [
   },
   {
     id: "client-04",
-    code: "04 · Hospitality",
+    code: "Hospitality",
     client: "The Veranda Residences",
     industry: "Boutique Hospitality",
     serviceFocus: "Full-Funnel Content Strategy",

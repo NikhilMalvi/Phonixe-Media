@@ -119,81 +119,7 @@ export function useEditorialChoreography(isModalOpen) {
         });
       });
 
-      // 2. Hero Stage Gentle Vertical Drift
-      const heroStage = document.querySelector(".hero-stage-shell");
-      if (heroStage) {
-        gsap.fromTo(
-          heroStage,
-          { y: 0 },
-          {
-            y: -14,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "#home",
-              start: "top top",
-              end: "45% top",
-              scrub: 0.75,
-              refreshPriority: 3,
-            },
-          }
-        );
-      }
-
-      // 3. Process Conduit Rail & Calm Stacked Testimonial Plates
-      const processConduit = document.getElementById("process-conduit-fill");
-      if (processConduit) {
-        gsap.fromTo(
-          processConduit,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".process-row-grid",
-              start: "top 78%",
-              end: "bottom 42%",
-              scrub: 0.65,
-            },
-          }
-        );
-      }
-
-      const backPlate = document.querySelector(".testimonials-stack-layer--back");
-      const midPlate = document.querySelector(".testimonials-stack-layer--mid");
-      if (backPlate && midPlate) {
-        gsap.fromTo(
-          backPlate,
-          { y: 4, scale: 0.96 },
-          {
-            y: 12,
-            scale: 0.965,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".testimonials-deck-wrap",
-              start: "top 90%",
-              end: "bottom 25%",
-              scrub: 0.75,
-            },
-          }
-        );
-        gsap.fromTo(
-          midPlate,
-          { y: 2, scale: 0.98 },
-          {
-            y: 6,
-            scale: 0.982,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".testimonials-deck-wrap",
-              start: "top 90%",
-              end: "bottom 25%",
-              scrub: 0.75,
-            },
-          }
-        );
-      }
-
-      // 4. FAQ 3D Retainer Cube Continuous Scroll Drive
+      // 2. FAQ 3D Retainer Cube Continuous Scroll Drive
       const faqCubeRig = document.querySelector(".retainer-cube-scroll-rig");
       if (faqCubeRig) {
         gsap.fromTo(
@@ -220,31 +146,7 @@ export function useEditorialChoreography(isModalOpen) {
       if (!fontCancelled) ScrollTrigger.refresh();
     });
 
-    let removeScrollProgressFallback = null;
-    const globalProgressEl = document.getElementById("global-scroll-progress");
-    if (
-      globalProgressEl &&
-      !prefersReduced &&
-      typeof CSS !== "undefined" &&
-      !CSS.supports("animation-timeline", "scroll()")
-    ) {
-      const updateProgress = () => {
-        const scrollable =
-          document.documentElement.scrollHeight - window.innerHeight;
-        const pct = scrollable > 0 ? window.scrollY / scrollable : 0;
-        globalProgressEl.style.transform = `scaleX(${Math.min(
-          1,
-          Math.max(0, pct)
-        )})`;
-      };
-      window.addEventListener("scroll", updateProgress, { passive: true });
-      updateProgress();
-      removeScrollProgressFallback = () =>
-        window.removeEventListener("scroll", updateProgress);
-    }
-
     return () => {
-      removeScrollProgressFallback?.();
       window.removeEventListener("scroll", handleScrollVisibility);
       window.removeEventListener("scrollend", handleScrollVisibility);
       window.removeEventListener("resize", handleScrollVisibility);

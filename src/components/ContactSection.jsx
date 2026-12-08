@@ -113,14 +113,14 @@ export function ContactSection({
       <div className="container">
         <div className="section-head-split">
           <div>
-            <p className="eyebrow">06 · Contact</p>
+            <p className="eyebrow">Inquiries</p>
             <h2 className="section-heading" data-reveal-headline>
               Begin with a focused audit
             </h2>
           </div>
           <p className="section-intro" data-reveal>
             Every inquiry goes directly to co-founders Rudra and Nisha with a
-            personal response inside one business day.
+            personal response inside one business day
           </p>
         </div>
 
@@ -132,14 +132,14 @@ export function ContactSection({
               maxTilt={3}
               hoverScale={1.005}
             >
-              <div className="channel-card-top depth-z-1">
+              <div className="channel-card-top">
                 <span className="meta-tag meta-tag--accent">
                   New business &amp; press
                 </span>
                 <Mail size={16} strokeWidth={1.5} aria-hidden="true" />
               </div>
-              <h3 className="channel-title depth-z-2">Email desk</h3>
-              <div className="email-row depth-z-1">
+              <h3 className="channel-title">Email desk</h3>
+              <div className="email-row">
                 <a
                   href="mailto:hello@phonixemedia.com"
                   className="email-address"
@@ -168,14 +168,14 @@ export function ContactSection({
               maxTilt={3}
               hoverScale={1.005}
             >
-              <div className="channel-card-top depth-z-1">
+              <div className="channel-card-top">
                 <span className="meta-tag">
                   Direct messaging
                 </span>
                 <MessageCircle size={16} strokeWidth={1.5} aria-hidden="true" />
               </div>
-              <h3 className="channel-title depth-z-2">WhatsApp studio desk</h3>
-              <p className="channel-desc depth-z-1">
+              <h3 className="channel-title">WhatsApp studio desk</h3>
+              <p className="channel-desc">
                 For quick retainer availability checks. Typical response within
                 2 business hours (Mon–Sat).
               </p>
@@ -183,7 +183,7 @@ export function ContactSection({
                 href="https://wa.me/919820471290?text=Hello%20Phonixe%20Media%2C%20I%20would%20like%20to%20discuss%20a%20social%20growth%20mandate."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-arrow depth-z-2"
+                className="link-arrow"
               >
                 <span>Open WhatsApp (+91 98204 71290)</span>
                 <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
@@ -191,130 +191,128 @@ export function ContactSection({
             </TiltSurface>
           </div>
 
-          <div className="inquiry-bezel">
-            <div className="inquiry-panel premium-container">
-              {confirmationSummary ? (
-                <div className="form-confirmation" aria-live="polite">
-                  <p className="eyebrow">Inquiry received</p>
-                  <h3 className="confirmation-title">
-                    Your brief is with our directors
-                  </h3>
-                  <p className="confirmation-summary">{confirmationSummary}</p>
-                  <button
-                    type="button"
-                    className="btn btn--secondary btn--sm"
-                    onClick={handleReset}
-                  >
-                    Submit another brief
+          <div className="inquiry-panel premium-container">
+            {confirmationSummary ? (
+              <div className="form-confirmation" aria-live="polite">
+                <p className="eyebrow">Inquiry received</p>
+                <h3 className="confirmation-title">
+                  Your brief is with our directors
+                </h3>
+                <p className="confirmation-summary">{confirmationSummary}</p>
+                <button
+                  type="button"
+                  className="btn btn--secondary btn--sm"
+                  onClick={handleReset}
+                >
+                  Submit another brief
+                </button>
+              </div>
+            ) : (
+              <form className="inquiry-form" onSubmit={handleSubmit} noValidate>
+                <div className="form-grid">
+                  <div className="field">
+                    <label htmlFor={`${formId}-name`} className="field-label">
+                      Full name
+                    </label>
+                    <input
+                      ref={nameInputRef}
+                      id={`${formId}-name`}
+                      name="name"
+                      type="text"
+                      autoComplete="name"
+                      required
+                      placeholder="Ananya Deshmukh"
+                      value={formValues.name}
+                      className={errors.name ? "is-invalid" : ""}
+                      onChange={(e) => handleFieldChange("name", e.target.value)}
+                    />
+                    <p className="field-error" aria-live="polite">
+                      {errors.name || ""}
+                    </p>
+                  </div>
+
+                  <div className="field">
+                    <label htmlFor={`${formId}-email`} className="field-label">
+                      Work email
+                    </label>
+                    <input
+                      id={`${formId}-email`}
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      placeholder="ananya@company.com"
+                      value={formValues.email}
+                      className={errors.email ? "is-invalid" : ""}
+                      onChange={(e) =>
+                        handleFieldChange("email", e.target.value)
+                      }
+                    />
+                    <p className="field-error" aria-live="polite">
+                      {errors.email || ""}
+                    </p>
+                  </div>
+
+                  <div className="field field--full">
+                    <label
+                      htmlFor={`${formId}-service`}
+                      className="field-label"
+                    >
+                      Service needed
+                    </label>
+                    <select
+                      id={`${formId}-service`}
+                      name="service"
+                      required
+                      value={selectedService}
+                      className={errors.service ? "is-invalid" : ""}
+                      onChange={(e) => handleServiceSelect(e.target.value)}
+                    >
+                      <option value="">Select a capability</option>
+                      {SERVICE_OPTIONS.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                    <p className="field-error" aria-live="polite">
+                      {errors.service || ""}
+                    </p>
+                  </div>
+
+                  <div className="field field--full">
+                    <label htmlFor={`${formId}-brief`} className="field-label">
+                      Project brief
+                    </label>
+                    <textarea
+                      id={`${formId}-brief`}
+                      name="brief"
+                      rows={3}
+                      required
+                      placeholder="Share your brand, channels, and growth targets"
+                      value={formValues.brief}
+                      className={errors.brief ? "is-invalid" : ""}
+                      onChange={(e) =>
+                        handleFieldChange("brief", e.target.value)
+                      }
+                    />
+                    <p className="field-error" aria-live="polite">
+                      {errors.brief || ""}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="form-footer">
+                  <p className="form-note">
+                    Direct response from Rudra or Nisha inside one business day
+                  </p>
+                  <button type="submit" className="btn btn--primary">
+                    <span>Send inquiry</span>
+                    <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
                   </button>
                 </div>
-              ) : (
-                <form className="inquiry-form" onSubmit={handleSubmit} noValidate>
-                  <div className="form-grid">
-                    <div className="field">
-                      <label htmlFor={`${formId}-name`} className="field-label">
-                        Full name
-                      </label>
-                      <input
-                        ref={nameInputRef}
-                        id={`${formId}-name`}
-                        name="name"
-                        type="text"
-                        autoComplete="name"
-                        required
-                        placeholder="Ananya Deshmukh"
-                        value={formValues.name}
-                        className={errors.name ? "is-invalid" : ""}
-                        onChange={(e) => handleFieldChange("name", e.target.value)}
-                      />
-                      <p className="field-error" aria-live="polite">
-                        {errors.name || ""}
-                      </p>
-                    </div>
-
-                    <div className="field">
-                      <label htmlFor={`${formId}-email`} className="field-label">
-                        Work email
-                      </label>
-                      <input
-                        id={`${formId}-email`}
-                        name="email"
-                        type="email"
-                        autoComplete="email"
-                        required
-                        placeholder="ananya@company.com"
-                        value={formValues.email}
-                        className={errors.email ? "is-invalid" : ""}
-                        onChange={(e) =>
-                          handleFieldChange("email", e.target.value)
-                        }
-                      />
-                      <p className="field-error" aria-live="polite">
-                        {errors.email || ""}
-                      </p>
-                    </div>
-
-                    <div className="field field--full">
-                      <label
-                        htmlFor={`${formId}-service`}
-                        className="field-label"
-                      >
-                        Service needed
-                      </label>
-                      <select
-                        id={`${formId}-service`}
-                        name="service"
-                        required
-                        value={selectedService}
-                        className={errors.service ? "is-invalid" : ""}
-                        onChange={(e) => handleServiceSelect(e.target.value)}
-                      >
-                        <option value="">Select a capability</option>
-                        {SERVICE_OPTIONS.map((option) => (
-                          <option key={option} value={option}>
-                            {option}
-                          </option>
-                        ))}
-                      </select>
-                      <p className="field-error" aria-live="polite">
-                        {errors.service || ""}
-                      </p>
-                    </div>
-
-                    <div className="field field--full">
-                      <label htmlFor={`${formId}-brief`} className="field-label">
-                        Project brief
-                      </label>
-                      <textarea
-                        id={`${formId}-brief`}
-                        name="brief"
-                        rows={3}
-                        required
-                        placeholder="Share your brand, channels, and growth targets"
-                        value={formValues.brief}
-                        className={errors.brief ? "is-invalid" : ""}
-                        onChange={(e) =>
-                          handleFieldChange("brief", e.target.value)
-                        }
-                      />
-                      <p className="field-error" aria-live="polite">
-                        {errors.brief || ""}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="form-footer">
-                    <p className="form-note">
-                      Direct confidentiality. Zero automated drip lists.
-                    </p>
-                    <button type="submit" className="btn btn--primary">
-                      <span>Send inquiry</span>
-                      <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
-                    </button>
-                  </div>
-                </form>
-              )}
-            </div>
+              </form>
+            )}
           </div>
         </div>
       </div>

@@ -88,10 +88,10 @@ export function RetainerCube3D() {
               <span className="cube-face-lbl">{CUBE_TERMS[3].label}</span>
             </div>
             <div className="cube-face cube-face--top">
-              <span className="cube-face-seal">PM · 26</span>
+              <span className="cube-face-seal">Phonixe</span>
             </div>
             <div className="cube-face cube-face--bottom">
-              <span className="cube-face-seal">SYS · 3D</span>
+              <span className="cube-face-seal">Retainer</span>
             </div>
           </div>
         </div>
