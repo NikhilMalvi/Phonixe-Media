@@ -5,19 +5,7 @@ import { Phoenix3DStage } from "./Phoenix3DStage";
 export function HomeSection({ theme = "dark", onNavigate }) {
   return (
     <section id="home" className="hero-section">
-      {/* Edge-blended architectural darkroom studio scene */}
-      <div className="hero-studio-backdrop" aria-hidden="true">
-        <img
-          src="/assets/hero-studio-scene.jpg"
-          alt=""
-          className="hero-studio-image"
-          width={1920}
-          height={1080}
-          fetchPriority="high"
-        />
-      </div>
-
-      {/* 1.1 Hero Fold — Calm Left Copy + Integrated Studio 3D Stage */}
+      {/* 1.1 Hero Fold — Calm Editorial Typography + Integrated 3D Emblem */}
       <div className="container hero-fold">
         <div className="hero-grid">
           <div className="hero-content">

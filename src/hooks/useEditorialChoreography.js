@@ -99,11 +99,11 @@ export function useEditorialChoreography(isModalOpen) {
 
         gsap.to(state, {
           val: targetVal,
-          duration: 1.0,
+          duration: 0.65,
           ease: "power2.out",
           scrollTrigger: {
             trigger: "#results-band",
-            start: "top 90%",
+            start: "top 95%",
             once: true,
           },
           onUpdate: () => {
@@ -119,14 +119,14 @@ export function useEditorialChoreography(isModalOpen) {
         });
       });
 
-      // 2. FAQ 3D Retainer Cube Continuous Scroll Drive
+      // 2. FAQ 3D Retainer Cube Balanced Scroll Tilt (keeps selected face forward)
       const faqCubeRig = document.querySelector(".retainer-cube-scroll-rig");
       if (faqCubeRig) {
         gsap.fromTo(
           faqCubeRig,
-          { "--faq-scroll-deg": "-18deg" },
+          { "--faq-scroll-deg": "-10deg" },
           {
-            "--faq-scroll-deg": "198deg",
+            "--faq-scroll-deg": "10deg",
             ease: "none",
             scrollTrigger: {
               trigger: "#faq",

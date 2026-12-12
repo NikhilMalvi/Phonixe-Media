@@ -5,7 +5,6 @@ export function WorkArtboard({ image, imagePosition }) {
         src={image}
         alt=""
         style={{ objectPosition: imagePosition }}
-        loading="lazy"
         width={640}
         height={480}
       />

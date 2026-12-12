@@ -71,13 +71,15 @@ export function ProcessSection() {
               </div>
             </div>
 
-            <blockquote
+            <figure
               key={activeTestimonial.author}
               className="testimonial-stage testimonial-stage--enter"
               aria-live="polite"
             >
-              <p className="testimonial-quote">“{activeTestimonial.quote}”</p>
-              <footer className="testimonial-meta">
+              <blockquote className="testimonial-quote">
+                “{activeTestimonial.quote}”
+              </blockquote>
+              <figcaption className="testimonial-meta">
                 <div>
                   <cite className="testimonial-author">
                     {activeTestimonial.author}
@@ -85,8 +87,8 @@ export function ProcessSection() {
                   <p className="testimonial-role">{activeTestimonial.role}</p>
                 </div>
                 <span className="meta-tag">{activeTestimonial.scope}</span>
-              </footer>
-            </blockquote>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>

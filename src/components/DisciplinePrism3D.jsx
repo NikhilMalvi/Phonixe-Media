@@ -28,9 +28,9 @@ const DISCIPLINE_THEMES = {
   },
 };
 
-const DARK_BG = new THREE.Color(0x151412);
+const DARK_BG = new THREE.Color(0x09090b);
 const LIGHT_BG = new THREE.Color(0xf6f2ea);
-const DARK_WIRE = new THREE.Color(0xefece6);
+const DARK_WIRE = new THREE.Color(0xf3efe8);
 const LIGHT_WIRE = new THREE.Color(0x1f1b16);
 
 /**
@@ -192,6 +192,7 @@ export function DisciplinePrism3D({ theme = "dark", serviceId }) {
       (entries) => {
         const nextVisible = entries[0]?.isIntersecting ?? true;
         if (!isVisible && nextVisible) {
+          lastTime = performance.now();
           themeBlend = themeTargetRef.current;
           applyPrismAtmosphere(themeBlend);
           renderer.render(scene, camera);
@@ -205,6 +206,7 @@ export function DisciplinePrism3D({ theme = "dark", serviceId }) {
     let rafId = 0;
     let currentAngle = 0;
     let scrollSpin = 0.5;
+    let lastTime = performance.now();
     const clock = new THREE.Clock();
 
     applyPrismAtmosphere(themeBlend);
@@ -215,10 +217,14 @@ export function DisciplinePrism3D({ theme = "dark", serviceId }) {
       rafId = window.requestAnimationFrame(animate);
       if (!isVisible) return;
 
+      const now = performance.now();
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
       const t = clock.getElapsedTime();
       const targetBlend = themeTargetRef.current;
-      themeBlend += (targetBlend - themeBlend) * (prefersReduced ? 1 : 0.24);
-      if (Math.abs(targetBlend - themeBlend) < 0.005) themeBlend = targetBlend;
+      const blendAlpha = prefersReduced ? 1 : 1 - Math.exp(-dt * 6.5);
+      themeBlend += (targetBlend - themeBlend) * blendAlpha;
+      if (Math.abs(targetBlend - themeBlend) < 0.002) themeBlend = targetBlend;
       applyPrismAtmosphere(themeBlend);
 
       const rect = container.getBoundingClientRect();

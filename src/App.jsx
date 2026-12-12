@@ -42,8 +42,8 @@ export default function App() {
     const processEl = document.getElementById("process-band");
     if (!processEl) return "dark";
     const insightsEl = document.getElementById("insights");
-    const enterLightThreshold = window.innerHeight * 0.52;
-    const returnDarkThreshold = window.innerHeight * 0.22;
+    const enterLightThreshold = window.innerHeight * 0.56;
+    const returnDarkThreshold = window.innerHeight * 0.44;
     const processTop = processEl.getBoundingClientRect().top;
     const insightsTop = insightsEl
       ? insightsEl.getBoundingClientRect().top

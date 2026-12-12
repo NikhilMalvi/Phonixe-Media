@@ -112,9 +112,9 @@ const FINISH_PRESETS = {
   },
 };
 
-const DARK_PLINTH = new THREE.Color(0x1b1a17);
+const DARK_PLINTH = new THREE.Color(0x111114);
 const LIGHT_PLINTH = new THREE.Color(0xe6dfd2);
-const DARK_RING_SEC = new THREE.Color(0x3a3630);
+const DARK_RING_SEC = new THREE.Color(0x2e2c28);
 const LIGHT_RING_SEC = new THREE.Color(0xa69d8e);
 
 export function Phoenix3DStage({ theme = "dark" }) {
@@ -178,10 +178,10 @@ export function Phoenix3DStage({ theme = "dark" }) {
     container.innerHTML = "";
     container.appendChild(canvas);
 
-    const width = Math.max(280, container.clientWidth);
-    const height = Math.max(280, container.clientHeight);
+    const width = Math.max(180, container.clientWidth);
+    const height = Math.max(180, container.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-    renderer.setSize(width, height);
+    renderer.setSize(width, height, false);
     renderer.setClearColor(0x000000, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.24;
@@ -433,17 +433,18 @@ export function Phoenix3DStage({ theme = "dark" }) {
     canvas.addEventListener("webglcontextlost", handleContextLost);
 
     const handleResize = () => {
-      const w = Math.max(280, container.clientWidth);
-      const h = Math.max(280, container.clientHeight);
+      const w = Math.max(180, container.clientWidth);
+      const h = Math.max(180, container.clientHeight);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+      renderer.setSize(w, h, false);
     };
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
 
     let isVisible = true;
     let themeBlend = themeTargetRef.current;
+    let lastTime = performance.now();
 
     const applyAtmosphere = (blend) => {
       plinthMat.color.copy(DARK_PLINTH).lerp(LIGHT_PLINTH, blend);
@@ -457,6 +458,7 @@ export function Phoenix3DStage({ theme = "dark" }) {
       (entries) => {
         const nextVisible = entries[0]?.isIntersecting ?? true;
         if (!isVisible && nextVisible) {
+          lastTime = performance.now();
           themeBlend = themeTargetRef.current;
           applyAtmosphere(themeBlend);
           renderer.render(scene, camera);
@@ -479,6 +481,9 @@ export function Phoenix3DStage({ theme = "dark" }) {
       rafId = window.requestAnimationFrame(renderFrame);
       if (!isVisible) return;
 
+      const now = performance.now();
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
       const elapsed = clock.getElapsedTime();
 
       // Smooth Scroll-Driven 3D Parallax & Wing Expansion
@@ -490,10 +495,11 @@ export function Phoenix3DStage({ theme = "dark" }) {
           );
       scrollFactor += (targetScroll - scrollFactor) * 0.08;
 
-      // Fast-synced Dark <-> Light Studio Atmosphere
+      // Time-calibrated smooth Dark <-> Light Studio Atmosphere (~620ms)
       const targetBlend = themeTargetRef.current;
-      themeBlend += (targetBlend - themeBlend) * (prefersReduced ? 1 : 0.24);
-      if (Math.abs(targetBlend - themeBlend) < 0.005) themeBlend = targetBlend;
+      const blendAlpha = prefersReduced ? 1 : 1 - Math.exp(-dt * 6.5);
+      themeBlend += (targetBlend - themeBlend) * blendAlpha;
+      if (Math.abs(targetBlend - themeBlend) < 0.002) themeBlend = targetBlend;
       applyAtmosphere(themeBlend);
 
       hoverCurrent.x += (hoverTarget.x - hoverCurrent.x) * 0.07;
